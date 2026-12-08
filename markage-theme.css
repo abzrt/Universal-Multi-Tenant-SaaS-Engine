@@ -1,0 +1,1148 @@
+/* ============================================================================
+   TICKYTECH — MARKAGE360 INSPIRED EDITORIAL-TECH DESIGN SYSTEM LAYER
+   Additive CSS layer only: preserves all existing DOM IDs, JS hooks & logic.
+   ============================================================================ */
+
+:root {
+  --m360-blue: #0b6bea;
+  --m360-blue-hover: #0858c6;
+  --m360-signal: #4d9bff;
+  --m360-sky: #8ccbff;
+  --m360-midnight: #04153f;
+  --m360-ink: #05070d;
+  --m360-body: #112031;
+  --m360-slate: #6e7280;
+  --m360-paper: #f4f6fa;
+  --m360-white: #ffffff;
+  --m360-border-light: rgba(5, 7, 13, 0.08);
+  --m360-border-dark: rgba(225, 232, 243, 0.12);
+  --m360-shadow-card: 0 1px 2px rgba(4, 21, 63, 0.04), 0 16px 38px -18px rgba(4, 21, 63, 0.18);
+  --m360-shadow-hover: 0 4px 10px rgba(4, 21, 63, 0.06), 0 24px 48px -18px rgba(4, 21, 63, 0.26);
+  --m360-hero-gradient: linear-gradient(155deg, #04153f 0%, #0a3fb0 42%, #0b6bea 72%, #59a9ff 100%);
+
+  /* Override base tokens seamlessly */
+  --primary-blue: #0b6bea;
+  --primary-blue-hover: #0858c6;
+  --primary-cyan: #0b6bea;
+  --accent-purple: #0b6bea;
+  --text-main: #05070d;
+  --text-dim: #6e7280;
+  --text-muted: #6e7280;
+  --bg-body: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f4f6fa;
+  --border-line: rgba(5, 7, 13, 0.08);
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+}
+
+/* Global Typography & Canvas */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  background: #ffffff;
+  color: var(--m360-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, button, input, select, textarea {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ============================================================================
+   1. FLOATING EDITORIAL NAVBAR (MARKAGE360 STYLE)
+   ============================================================================ */
+.global-navbar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(5, 7, 13, 0.06) !important;
+  box-shadow: 0 4px 24px -12px rgba(4, 21, 63, 0.08) !important;
+  padding: 0.72rem 0 !important;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.global-navbar .brand-name {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em;
+  color: var(--m360-ink);
+}
+
+.global-navbar .brand-sub {
+  font-size: 0.64rem !important;
+  letter-spacing: 0.14em !important;
+  color: var(--m360-slate) !important;
+  font-weight: 500 !important;
+}
+
+/* Center floating pill nav (landing) */
+.m360-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(244, 246, 250, 0.9);
+  border: 1px solid rgba(216, 224, 238, 0.9);
+  border-radius: 999px;
+  padding: 0.28rem 0.45rem;
+  box-shadow: 0 2px 10px -4px rgba(4, 21, 63, 0.08);
+}
+
+.m360-nav-pill a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #424245;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.m360-nav-pill a:hover,
+.m360-nav-pill a.active {
+  background: #ffffff;
+  color: var(--m360-blue);
+  box-shadow: 0 2px 8px rgba(4, 21, 63, 0.08);
+}
+
+@media (max-width: 900px) {
+  .m360-nav-pill {
+    display: none;
+  }
+}
+
+/* Sembunyikan pill navigasi beranda saat berada di Menu Developer atau Dashboard Perusahaan */
+html.preload-dev-admin .m360-nav-pill,
+body.in-dev-admin .m360-nav-pill,
+body:has(#viewDevAdminDashboard.active) .m360-nav-pill,
+html.preload-company-portal .m360-nav-pill,
+body.in-company-portal .m360-nav-pill,
+body:has(#viewCompanyDashboard.active) .m360-nav-pill {
+  display: none !important;
+}
+
+.btn-login-tenant {
+  background: var(--m360-blue) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.58rem 1.25rem !important;
+  font-weight: 500 !important;
+  font-size: 0.84rem !important;
+  box-shadow: 0 6px 20px -6px rgba(11, 107, 234, 0.45) !important;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.btn-login-tenant:hover {
+  background: var(--m360-blue-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -6px rgba(11, 107, 234, 0.55) !important;
+}
+
+/* ============================================================================
+   2. LANDING PAGE (#viewWeatherHome) — HERO, GLOBE, STATS, CARDS & FOOTER
+   ============================================================================ */
+#viewWeatherHome {
+  background: #ffffff;
+}
+
+#viewWeatherHome .weather-home-section {
+  padding-top: 1.5rem !important;
+  padding-bottom: 0 !important;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* Signature MarkAge360 Luminous Navy-to-Blue Hero */
+.bmkg-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--m360-hero-gradient) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 28px !important;
+  padding: 3rem 3rem 2.4rem 3rem !important;
+  color: #ffffff !important;
+  box-shadow: 0 28px 65px -24px rgba(4, 21, 63, 0.45) !important;
+  margin-bottom: 2.5rem !important;
+}
+
+/* Geometric orbital wireframe arcs overlay */
+.m360-hero-wireframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.m360-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .bmkg-hero-banner {
+    padding: 2rem 1.4rem 1.75rem 1.4rem !important;
+    border-radius: 22px !important;
+  }
+  .m360-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.bmkg-hero-banner .bmkg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+
+.bmkg-hero-banner .bmkg-official-pill {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 0.36rem 0.9rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.bmkg-hero-banner .bmkg-live-indicator {
+  background: rgba(5, 7, 13, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-radius: 999px !important;
+  padding: 0.36rem 0.9rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+}
+
+.bmkg-hero-banner .tag-badge {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border: 1px solid rgba(110, 231, 183, 0.5) !important;
+  color: #a7f3d0 !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+}
+
+.bmkg-hero-banner .bmkg-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: clamp(2rem, 3.6vw, 3.1rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.035em !important;
+  color: #ffffff !important;
+  margin-bottom: 1rem !important;
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.bmkg-hero-banner .bmkg-subtitle {
+  font-size: 0.96rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: rgba(241, 246, 255, 0.86) !important;
+  max-width: 600px !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.m360-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.35rem;
+}
+
+.m360-btn-white-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #ffffff;
+  color: var(--m360-blue);
+  border: none;
+  border-radius: 999px;
+  padding: 0.82rem 1.65rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m360-btn-white-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(4, 21, 63, 0.45);
+}
+
+.m360-link-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.88rem;
+  font-weight: 400;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.m360-link-ghost:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.bmkg-hero-banner .bmkg-hero-actions .text-dim,
+.bmkg-hero-banner .bmkg-hero-actions strong {
+  color: rgba(225, 236, 255, 0.8) !important;
+  font-size: 0.78rem !important;
+  font-weight: 400;
+}
+
+.bmkg-hero-banner .bmkg-hero-actions strong {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Glass Early Warning Strip inside Hero */
+#bmkgEarlyWarningStrip {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem !important;
+  padding: 0.9rem 1.25rem !important;
+  border-radius: 18px !important;
+  background: rgba(5, 7, 13, 0.26) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(12px);
+}
+
+#bmkgEarlyWarningStrip div {
+  color: rgba(245, 248, 252, 0.92) !important;
+}
+
+#bmkgEarlyWarningStrip #bmkgWarningDesc {
+  color: rgba(225, 232, 243, 0.78) !important;
+}
+
+#btnToggleWeatherHold {
+  border-radius: 999px !important;
+  padding: 0.5rem 1.1rem !important;
+  font-weight: 500 !important;
+  background: rgba(245, 158, 11, 0.92) !important;
+  color: #ffffff !important;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#btnToggleWeatherHold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Right Column: Live Maritime Globe Card */
+.m360-globe-card {
+  position: relative;
+  background: rgba(5, 11, 29, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 1.35rem;
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 22px 48px -18px rgba(4, 21, 63, 0.5);
+}
+
+.m360-globe-canvas-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+#m360GlobeCanvas {
+  width: 240px;
+  height: 240px;
+  display: block;
+}
+
+.m360-globe-caption {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m360-sky);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.m360-globe-routes {
+  font-size: 0.84rem;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* Key Stats Bar (MarkAge360 Editorial Metrics) */
+.m360-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .m360-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.m360-stat-card {
+  background: var(--m360-paper);
+  border: 1px solid var(--m360-border-light);
+  border-radius: 22px;
+  padding: 1.5rem 1.65rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.m360-stat-card:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: var(--m360-shadow-card);
+}
+
+.m360-stat-num {
+  font-size: 2.15rem;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--m360-ink);
+  line-height: 1.1;
+}
+
+.m360-stat-num span {
+  color: var(--m360-blue);
+  font-weight: 400;
+}
+
+.m360-stat-label {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--m360-slate);
+  font-weight: 400;
+}
+
+/* Editorial Section Header */
+.m360-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m360-blue);
+  margin-bottom: 0.45rem;
+}
+
+.m360-section-heading {
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--m360-ink);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+/* Weather Route Cards (MarkAge360 22px Elevated White Cards) */
+.weather-routes-deck {
+  gap: 1.5rem !important;
+  margin-bottom: 2.5rem !important;
+}
+
+.weather-route-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(5, 7, 13, 0.06) !important;
+  border-radius: 22px !important;
+  padding: 1.85rem !important;
+  box-shadow: var(--m360-shadow-card) !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease !important;
+}
+
+.weather-route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--m360-shadow-hover) !important;
+}
+
+.weather-route-card .route-geo-title {
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  color: var(--m360-ink) !important;
+}
+
+.weather-route-card .route-waters-name {
+  color: var(--m360-slate) !important;
+}
+
+.weather-route-card .weather-card-hero-metric {
+  background: var(--m360-paper) !important;
+  border: 1px solid rgba(5, 7, 13, 0.05) !important;
+  border-radius: 16px !important;
+}
+
+.weather-route-card .wave-highlight .value {
+  color: var(--m360-blue) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.03em;
+}
+
+.weather-route-card .weather-sub-cell {
+  background: #ffffff !important;
+  border: 1px solid rgba(5, 7, 13, 0.06) !important;
+  border-radius: 14px !important;
+}
+
+.weather-route-card .weather-advisory-note {
+  background: rgba(11, 107, 234, 0.05) !important;
+  border: 1px solid rgba(11, 107, 234, 0.14) !important;
+  border-radius: 14px !important;
+  color: var(--m360-body) !important;
+}
+
+.safety-status-pill {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+/* 3-Day Maritime Forecast Table Block */
+.bmkg-forecast-block {
+  background: #ffffff !important;
+  border: 1px solid rgba(5, 7, 13, 0.06) !important;
+  border-radius: 22px !important;
+  padding: 1.85rem !important;
+  box-shadow: var(--m360-shadow-card) !important;
+  margin-bottom: 3rem !important;
+}
+
+.bmkg-forecast-block h4 {
+  font-weight: 400 !important;
+  font-size: 1.35rem !important;
+  letter-spacing: -0.025em;
+  color: var(--m360-ink) !important;
+}
+
+.bmkg-forecast-table thead th {
+  background: var(--m360-paper) !important;
+  color: var(--m360-slate) !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.08) !important;
+}
+
+.bmkg-forecast-table tbody tr:hover td {
+  background: rgba(11, 107, 234, 0.03) !important;
+}
+
+/* MarkAge360 Dark Editorial Footer */
+.m360-footer {
+  background: var(--m360-ink);
+  color: #f5f8fc;
+  padding: 3.5rem 2rem 2.25rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(225, 232, 243, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.m360-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.m360-footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(225, 232, 243, 0.12);
+}
+
+.m360-footer-brand h3 {
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.m360-footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(225, 232, 243, 0.65);
+  max-width: 460px;
+  line-height: 1.6;
+}
+
+.m360-footer-bottom {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 1.5rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(225, 232, 243, 0.52);
+}
+
+/* ============================================================================
+   3. COMPANY DASHBOARD (#viewCompanyDashboard) — APPLE-CLEAN MARKAGE360 LAYER
+   ============================================================================ */
+#viewCompanyDashboard .ticky-dashboard-canvas {
+  background: var(--m360-paper) !important;
+}
+
+#viewCompanyDashboard .ticky-dashboard-window {
+  background: #ffffff !important;
+  border-color: rgba(5, 7, 13, 0.06) !important;
+}
+
+#viewCompanyDashboard .ticky-sidebar {
+  background: #ffffff !important;
+  border-right: none !important;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.07) !important;
+  gap: 0.65rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  justify-content: space-between !important;
+}
+
+#viewCompanyDashboard .ticky-brand-row {
+  margin-right: 0.5rem !important;
+}
+
+#viewCompanyDashboard .ticky-nav-list {
+  justify-content: flex-end !important;
+  gap: 0.2rem !important;
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+}
+
+#viewCompanyDashboard .ticky-nav-left {
+  gap: 0.4rem !important;
+}
+
+#viewCompanyDashboard .ticky-nav-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+#viewCompanyDashboard .ticky-nav-section-title {
+  color: var(--m360-slate) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.12em !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item {
+  border-radius: 999px !important;
+  padding: 0.38rem 0.62rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: #424245 !important;
+  border-color: transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item:hover {
+  background: var(--m360-paper) !important;
+  color: var(--m360-blue) !important;
+  border-color: transparent !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item.active {
+  background: rgba(11, 107, 234, 0.1) !important;
+  color: var(--m360-blue) !important;
+  border-color: rgba(11, 107, 234, 0.22) !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item.active svg {
+  stroke: var(--m360-blue) !important;
+}
+
+#viewCompanyDashboard .ticky-main-content,
+#viewCompanyDashboard .ticky-content-body {
+  background: var(--m360-paper) !important;
+}
+
+#viewCompanyDashboard .ticky-topbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(5, 7, 13, 0.06) !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-card,
+#viewCompanyDashboard .ticky-card,
+#viewCompanyDashboard .dash-card,
+#viewCompanyDashboard .dash-table-card,
+#viewCompanyDashboard .ticky-chart-card,
+#viewCompanyDashboard .ticky-table-card,
+#viewCompanyDashboard .ticky-content-area > .tab-pane > div[style*="background: #ffffff"],
+#viewCompanyDashboard .ticky-content-area div[style*="border-radius: 14px"][style*="background: #ffffff"] {
+  background: #ffffff !important;
+  border: 1px solid rgba(5, 7, 13, 0.06) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--m360-shadow-card) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#viewCompanyDashboard .ticky-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--m360-shadow-hover) !important;
+}
+
+#viewCompanyDashboard h2,
+#viewCompanyDashboard h3,
+#viewCompanyDashboard h4 {
+  letter-spacing: -0.025em;
+  color: var(--m360-ink);
+}
+
+#viewCompanyDashboard .dash-table thead th {
+  background: var(--m360-paper) !important;
+  color: var(--m360-slate) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.08) !important;
+}
+
+#viewCompanyDashboard .dash-table tbody tr:hover td {
+  background: rgba(11, 107, 234, 0.03) !important;
+}
+
+/* Pill primary buttons & unified MarkAge360 brand blue in Company Dashboard */
+#viewCompanyDashboard .btn-primary-action,
+#viewCompanyDashboard .btn-submit-action,
+#viewCompanyDashboard .btn-primary-block,
+#viewCompanyDashboard button[style*="#7c3aed"],
+#viewCompanyDashboard button[style*="#0284c7"] {
+  background: var(--m360-blue) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 18px -6px rgba(11, 107, 234, 0.4) !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#viewCompanyDashboard .btn-primary-action:hover,
+#viewCompanyDashboard .btn-submit-action:hover,
+#viewCompanyDashboard button[style*="#7c3aed"]:hover,
+#viewCompanyDashboard button[style*="#0284c7"]:hover {
+  background: var(--m360-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+#viewCompanyDashboard .form-input {
+  border-radius: 12px !important;
+  border-color: rgba(5, 7, 13, 0.12) !important;
+}
+
+#viewCompanyDashboard .form-input:focus {
+  border-color: var(--m360-blue) !important;
+  box-shadow: 0 0 0 3px rgba(11, 107, 234, 0.14) !important;
+}
+
+/* ============================================================================
+   4. DEVELOPER MODE (#viewDevAdminDashboard) — MARKAGE360 OBSIDIAN CONTROL ROOM
+   ============================================================================ */
+#viewDevAdminDashboard {
+  background-color: #05070d !important;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(11, 107, 234, 0.28) 0%, transparent 70%),
+    radial-gradient(circle at 88% 22%, rgba(77, 155, 255, 0.12) 0%, transparent 40%),
+    radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 26px 26px !important;
+  color: #f5f8fc !important;
+  padding: 2rem 2rem 4rem 2rem !important;
+}
+
+#viewDevAdminDashboard > div {
+  max-width: 1420px !important;
+  margin: 0 auto !important;
+}
+
+/* 4.1 Top Hero Command Banner (MarkAge360 Luminous Navy-to-Blue Gradient) */
+#viewDevAdminDashboard > div > div:first-child {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #04153f 0%, #0a3fb0 48%, #0b6bea 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 26px !important;
+  padding: 2rem 2.25rem 1.75rem !important;
+  box-shadow: 0 28px 65px -24px rgba(4, 21, 63, 0.8) !important;
+  margin-bottom: 1.75rem !important;
+}
+
+#viewDevAdminDashboard > div > div:first-child::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+#viewDevAdminDashboard > div > div:first-child::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -20px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+#viewDevAdminDashboard h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.035em !important;
+  color: #ffffff !important;
+  line-height: 1.2 !important;
+}
+
+#viewDevAdminDashboard > div > div:first-child p {
+  color: rgba(235, 243, 255, 0.82) !important;
+  font-size: 0.86rem !important;
+  font-weight: 400 !important;
+}
+
+/* Action Toolbar Pill Rail inside Hero Banner (Compact - no horizontal scroll) */
+#viewDevAdminDashboard > div > div:first-child > div:last-child {
+  background: rgba(5, 7, 13, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 0.35rem 0.5rem;
+  gap: 0.35rem !important;
+  margin-top: 0.25rem;
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  align-items: center !important;
+}
+
+#devAdminActiveIdentityBadge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  height: 30px !important;
+  padding: 0 0.68rem !important;
+  font-size: 0.72rem !important;
+  gap: 0.28rem !important;
+}
+
+#devAdminActiveIdentityBadge strong {
+  color: #8ccbff !important;
+  font-weight: 600 !important;
+}
+
+#btnOpenDevCredsModal,
+#btnRefreshDevAdmin,
+#btnOpenDevBackupModal,
+#btnClearAllDevDatabase {
+  border-radius: 999px !important;
+  height: 30px !important;
+  padding: 0 0.68rem !important;
+  font-size: 0.72rem !important;
+  gap: 0.28rem !important;
+  font-weight: 500 !important;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+
+#btnOpenDevCredsModal {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  color: #ffffff !important;
+}
+
+#btnOpenDevCredsModal:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-1px);
+}
+
+#btnRefreshDevAdmin {
+  background: rgba(5, 7, 13, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #f5f8fc !important;
+}
+
+#btnRefreshDevAdmin:hover {
+  background: rgba(5, 7, 13, 0.5) !important;
+  transform: translateY(-1px);
+}
+
+#btnOpenDevBackupModal:hover,
+#btnClearAllDevDatabase:hover,
+#btnLogoutDevAdmin:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+#btnLogoutDevAdmin {
+  background: #ffffff !important;
+  color: #dc2626 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  height: 30px !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.72rem !important;
+  gap: 0.28rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 4.2 Editorial KPI Metric Cards (4 Columns) */
+#viewDevAdminDashboard > div > div:nth-child(2) {
+  gap: 1.25rem !important;
+  margin-bottom: 1.75rem !important;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(2) > div {
+  background: rgba(13, 19, 36, 0.78) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(225, 232, 243, 0.1) !important;
+  border-radius: 22px !important;
+  padding: 1.45rem 1.65rem !important;
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(2) > div:hover {
+  transform: translateY(-3px);
+  border-color: rgba(77, 155, 255, 0.38) !important;
+  box-shadow: 0 22px 48px -20px rgba(11, 107, 234, 0.32) !important;
+}
+
+#devKpiTotalCompanies,
+#devKpiPendingCount,
+#devKpiTotalVessels,
+#devKpiTotalRevenue {
+  font-size: 1.85rem !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.035em !important;
+  margin: 0.45rem 0 0.35rem !important;
+}
+
+/* 4.3 Main Obsidian Section Panels (Companies, Tariffs, Transactions) */
+#viewDevAdminDashboard > div > div:nth-child(n+3) {
+  background: rgba(11, 16, 30, 0.84) !important;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(225, 232, 243, 0.09) !important;
+  border-radius: 24px !important;
+  padding: 1.75rem 2rem !important;
+  box-shadow: 0 24px 55px -26px rgba(0, 0, 0, 0.72) !important;
+  margin-bottom: 1.75rem !important;
+}
+
+#viewDevAdminDashboard h3 {
+  font-size: 1.2rem !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard h4 {
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Inner Master Tariff Sub-card */
+#viewDevAdminDashboard > div > div:nth-child(4) > div:last-child {
+  background: rgba(5, 11, 26, 0.72) !important;
+  border: 1px solid rgba(77, 155, 255, 0.2) !important;
+  border-radius: 18px !important;
+  padding: 1.35rem !important;
+}
+
+/* Primary Pill CTAs inside Dev Sections */
+#btnDevOpenAddCompany,
+#btnDevOpenAddMasterRoute {
+  background: var(--m360-blue) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.56rem 1.25rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 8px 22px -6px rgba(11, 107, 234, 0.55) !important;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+
+#btnDevOpenAddCompany:hover,
+#btnDevOpenAddMasterRoute:hover {
+  background: var(--m360-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Filter Bar Capsule in Transactions Section */
+#viewDevAdminDashboard > div > div:nth-child(5) > div:first-child > div:last-child {
+  background: rgba(5, 7, 13, 0.65) !important;
+  border: 1px solid rgba(225, 232, 243, 0.1) !important;
+  border-radius: 18px !important;
+  padding: 0.85rem 1.1rem !important;
+}
+
+#viewDevAdminDashboard .form-input {
+  background: rgba(17, 26, 48, 0.9) !important;
+  border: 1px solid rgba(225, 232, 243, 0.14) !important;
+  border-radius: 12px !important;
+  color: #f5f8fc !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#viewDevAdminDashboard .form-input:focus {
+  border-color: var(--m360-signal) !important;
+  box-shadow: 0 0 0 3px rgba(11, 107, 234, 0.24) !important;
+  outline: none !important;
+}
+
+/* 4.4 Obsidian Editorial Data Tables (.dev-dark-table) */
+#viewDevAdminDashboard .table-responsive {
+  border-radius: 16px;
+  border: 1px solid rgba(225, 232, 243, 0.08);
+  overflow-x: auto;
+  background: rgba(5, 8, 18, 0.55);
+}
+
+#viewDevAdminDashboard .dev-dark-table {
+  border-collapse: collapse !important;
+  background: transparent !important;
+}
+
+#viewDevAdminDashboard .dev-dark-table thead th {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: rgba(225, 232, 243, 0.6) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  padding: 0.85rem 1rem !important;
+  border-bottom: 1px solid rgba(225, 232, 243, 0.1) !important;
+}
+
+#viewDevAdminDashboard .dev-dark-table tbody td {
+  background: transparent !important;
+  color: #e8eef8 !important;
+  padding: 0.9rem 1rem !important;
+  border-bottom: 1px solid rgba(225, 232, 243, 0.06) !important;
+}
+
+#viewDevAdminDashboard .dev-dark-table tbody tr:hover td {
+  background: rgba(11, 107, 234, 0.09) !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard button {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+/* Mobile responsiveness for Dev Toolbar */
+@media (max-width: 768px) {
+  #viewDevAdminDashboard {
+    padding: 1rem 0.9rem 2.5rem !important;
+  }
+  #viewDevAdminDashboard > div > div:first-child {
+    padding: 1.35rem 1.15rem !important;
+    border-radius: 20px !important;
+  }
+  #viewDevAdminDashboard > div > div:first-child > div:last-child {
+    border-radius: 18px;
+  }
+  #viewDevAdminDashboard > div > div:nth-child(n+3) {
+    padding: 1.2rem 1.1rem !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* ============================================================================
+   5. MODALS & AUTH MODAL REFINEMENT (UNIFIED MARKAGE360 STYLE)
+   ============================================================================ */
+.modal-window {
+  border-radius: 24px !important;
+}
+
+.modal-window .btn-cancel,
+.modal-window .btn-submit-action {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+.modal-window[style*="#0f172a"] {
+  background: #070b16 !important;
+  border: 1px solid rgba(225, 232, 243, 0.14) !important;
+  box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+#modalCompanyAuth .modal-window {
+  border-radius: 26px !important;
+  box-shadow: 0 28px 65px -20px rgba(4, 21, 63, 0.35) !important;
+}
+
+#modalCompanyAuth #btnLoginSubmit,
+#modalCompanyAuth #btnRegisterSubmit {
+  background: var(--m360-blue) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 8px 22px -6px rgba(11, 107, 234, 0.48) !important;
+}
+
+#modalCompanyAuth .auth-tab-btn.active {
+  color: var(--m360-blue) !important;
+  border-radius: 999px !important;
+}
+
+#modalCompanyAuth .auth-tab-btn {
+  border-radius: 999px !important;
+}

@@ -1,5 +1,5 @@
 // Ticky Passport Scanner Service Worker
-const CACHE_NAME = 'ticky-pass-scanner-v5';
+const CACHE_NAME = 'ticky-pass-scanner-v6';
 const ASSETS_TO_CACHE = [
   '/scan.html',
   '/manifest.json'
