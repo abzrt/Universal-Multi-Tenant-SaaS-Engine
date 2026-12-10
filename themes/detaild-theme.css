@@ -2033,6 +2033,40 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   accent-color: var(--dt-blue) !important;
 }
 
+/* Theme Switcher Pill (Detaild Style) */
+.ticky-theme-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  color: var(--dt-ink);
+  border: 1px solid rgba(12, 15, 20, 0.12);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -6px rgba(12, 15, 20, 0.12);
+  transition: all 0.18s ease;
+}
+
+.ticky-theme-switch-btn:hover {
+  background: var(--dt-blue-tint);
+  color: var(--dt-blue);
+  border-color: #d5e6fe;
+  transform: translateY(-1px);
+}
+
+.ticky-theme-switch-btn .theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b8efe8 0%, #0070f3 100%);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -23,7 +23,7 @@
   <link rel="preload" href="/assets/fonts/poppins-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="style.css?v=3.5">
-  <link rel="stylesheet" href="markage-theme.css?v=4.2">
+  <link id="tickyThemeStylesheet" rel="stylesheet" href="themes/detaild-theme.css?v=1.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,6 +42,11 @@
   <script>
     (function() {
       try {
+        var savedTheme = localStorage.getItem('ticky_ui_theme');
+        if (savedTheme === 'ading') {
+          var linkEl = document.getElementById('tickyThemeStylesheet');
+          if (linkEl) linkEl.href = 'themes/ading-theme.css?v=1.3';
+        }
         var rawTenant = localStorage.getItem('tech_current_tenant_v6') || localStorage.getItem('tech_current_tenant_v5');
         var devAdmin = sessionStorage.getItem('tech_dev_admin_session_v1') === 'ACTIVE';
         var activeView = localStorage.getItem('ticky_active_view');
@@ -803,6 +808,10 @@
                   <button type="button" class="ticky-dd-item" id="btnDropdownOpenSettings">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     <span>Pengaturan Profil Perusahaan</span>
+                  </button>
+                  <button type="button" class="ticky-dd-item" id="btnDropdownSwitchTheme" onclick="window.toggleTickyTheme && window.toggleTickyTheme()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"/></svg>
+                    <span class="ticky-theme-label">Tema: Ice Mint Modern</span>
                   </button>
                   <div class="ticky-dd-divider" style="margin: 0.35rem 0;"></div>
                   <button type="button" class="ticky-dd-item" id="btnDropdownLogout" onclick="logoutTenant()" style="color: #e11d48; font-weight: 700;">
@@ -2669,6 +2678,19 @@
                         <button type="button" class="btn-quick-avatar" data-avatar="anchor" style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer;">⚓ Jangkar</button>
                         <button type="button" class="btn-quick-avatar" data-avatar="building" style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer;">🏢 Operator</button>
                         <button type="button" class="btn-quick-avatar" data-avatar="compass" style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer;">🧭 Navigasi</button>
+                      </div>
+
+                      <!-- Pilihan Tema Tampilan Portal -->
+                      <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px dashed #e2e8f0;">
+                        <span style="font-size: 0.74rem; color: #64748b; font-weight: 600;">Tema Tampilan Portal:</span>
+                        <button type="button" class="ticky-theme-switch-btn ticky-theme-opt" data-theme-id="detaild" onclick="window.applyTickyTheme && window.applyTickyTheme('detaild')">
+                          <span style="width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #b8efe8 0%, #0070f3 100%); display: inline-block;"></span>
+                          <span>Ice Mint Modern</span>
+                        </button>
+                        <button type="button" class="ticky-theme-switch-btn ticky-theme-opt" data-theme-id="ading" onclick="window.applyTickyTheme && window.applyTickyTheme('ading')">
+                          <span style="width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(90deg, #dc2626 50%, #0f294a 50%); display: inline-block;"></span>
+                          <span>Corporate Navy</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -6235,5 +6257,46 @@
   <script defer src="data-store.js?v=3.2"></script>
   <script defer src="app.js?v=6.6"></script>
   <script defer src="markage-globe.js?v=2.0"></script>
+  <script>
+    (function() {
+      var THEMES = [
+        { id: 'detaild', label: 'Ice Mint Modern', href: 'themes/detaild-theme.css?v=1.1' },
+        { id: 'ading', label: 'Corporate Navy', href: 'themes/ading-theme.css?v=1.3' }
+      ];
+      function getSavedThemeId() {
+        try {
+          var v = localStorage.getItem('ticky_ui_theme');
+          return THEMES.some(function(t) { return t.id === v; }) ? v : 'detaild';
+        } catch (e) { return 'detaild'; }
+      }
+      function applyTickyTheme(themeId) {
+        var found = THEMES.find(function(t) { return t.id === themeId; }) || THEMES[0];
+        var linkEl = document.getElementById('tickyThemeStylesheet');
+        if (linkEl && linkEl.getAttribute('href') !== found.href) {
+          linkEl.setAttribute('href', found.href);
+        }
+        try { localStorage.setItem('ticky_ui_theme', found.id); } catch (e) {}
+        document.documentElement.setAttribute('data-ticky-theme', found.id);
+        var labels = document.querySelectorAll('.ticky-theme-label');
+        for (var i = 0; i < labels.length; i++) {
+          labels[i].textContent = 'Tema: ' + found.label;
+        }
+        var opts = document.querySelectorAll('.ticky-theme-opt');
+        for (var j = 0; j < opts.length; j++) {
+          var isAct = opts[j].getAttribute('data-theme-id') === found.id;
+          opts[j].style.outline = isAct ? '2px solid currentColor' : 'none';
+          opts[j].style.fontWeight = isAct ? '600' : '500';
+        }
+      }
+      window.applyTickyTheme = applyTickyTheme;
+      window.toggleTickyTheme = function() {
+        var cur = getSavedThemeId();
+        var idx = THEMES.findIndex(function(t) { return t.id === cur; });
+        var next = THEMES[(idx + 1) % THEMES.length];
+        applyTickyTheme(next.id);
+      };
+      applyTickyTheme(getSavedThemeId());
+    })();
+  </script>
 </body>
 </html>

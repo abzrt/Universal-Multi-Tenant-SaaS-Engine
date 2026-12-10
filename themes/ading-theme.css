@@ -1,0 +1,1598 @@
+/* ============================================================================
+   TICKYTECH — ADING ENTERPRISE PORTAL UI/UX THEME (themes/ading-theme.css)
+   Inspired by https://ading.web.id/
+   Crisp #F9FAFB Canvas · Pure #FFFFFF Sheets · Deep Navy #0F294A · Crimson #DC2626
+   Soft Ice-Blue Wave #EAF3FD · 1px #E4E7EC Hairline Borders
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Ading Enterprise Core Palette */
+  --ad-canvas: #f9fafb;
+  --ad-white: #ffffff;
+  --ad-navy: #0f294a;
+  --ad-navy-hover: #183b68;
+  --ad-crimson: #dc2626;
+  --ad-crimson-soft: #fef2f2;
+  --ad-ice: #eaf3fd;
+  --ad-ice-deep: #dcebfb;
+  --ad-ink: #101828;
+  --ad-body: #1d2939;
+  --ad-muted: #64748b;
+  --ad-border: #e4e7ec;
+  --ad-border-soft: #f2f4f7;
+  --ad-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05), 0 1px 2px rgba(16, 24, 40, 0.03);
+  --ad-shadow-hover: 0 8px 22px -6px rgba(15, 41, 74, 0.11);
+
+  /* Override Legacy style.css Variables */
+  --bg-dark: #f9fafb;
+  --bg-body: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-card-subtle: #f9fafb;
+  --border-line: #e4e7ec;
+  --border-focus: #0f294a;
+  --primary-blue: #0f294a;
+  --primary-blue-hover: #183b68;
+  --primary-cyan: #0f294a;
+  --accent-purple: #0f294a;
+  --accent-gold: #dc2626;
+  --accent-green: #0f294a;
+  --primary-emerald: #0f294a;
+  --text-main: #101828;
+  --text-dim: #475467;
+  --text-muted: #64748b;
+
+  /* Compatibility Aliases */
+  --dt-blue: #0f294a;
+  --dt-blue-hover: #183b68;
+  --dt-blue-tint: #eaf3fd;
+  --dt-charcoal: #0f294a;
+  --dt-ink: #101828;
+  --dt-muted: #64748b;
+  --dt-surface: #f9fafb;
+  --dt-border: #e4e7ec;
+  --dt-shadow-card: var(--ad-shadow-sm);
+  --dt-shadow-hover: var(--ad-shadow-hover);
+  --dt-band-grad: linear-gradient(115deg, #0f294a 0%, #163761 65%, #0b1e36 100%);
+  --dt-dark-showcase: linear-gradient(145deg, #0b1b32 0%, #0f294a 58%, #163761 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--ad-canvas) !important;
+  color: var(--ad-body) !important;
+}
+
+/* Skip Link & Keyboard Focus */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: -9999px;
+  z-index: 9999;
+  background: var(--ad-navy);
+  color: #ffffff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ad-navy) !important;
+  outline-offset: 2px !important;
+}
+
+/* ============================================================================
+   1. LANDING HEADER (.global-navbar) — ADING CLEAN STICKY TOP BAR
+   ============================================================================ */
+.global-navbar {
+  background: rgba(249, 250, 251, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid var(--ad-border) !important;
+  box-shadow: none !important;
+  padding: 0.7rem 0 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+}
+
+.global-navbar .site-container {
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 0 1.5rem !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.global-navbar .brand-logo-wrap {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 12px !important;
+  padding: 3px !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+.global-navbar .brand-name {
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: -0.025em !important;
+}
+
+.global-navbar .brand-sub {
+  color: var(--ad-muted) !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 500 !important;
+}
+
+.m360-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  border: 1px solid var(--ad-border);
+  border-radius: 12px;
+  padding: 0.25rem;
+  box-shadow: var(--ad-shadow-sm);
+}
+
+.m360-nav-pill a {
+  text-decoration: none;
+  color: var(--ad-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.38rem 0.9rem;
+  border-radius: 9px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m360-nav-pill a:hover,
+.m360-nav-pill a.active {
+  background: var(--ad-navy);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .m360-nav-pill { display: none; }
+}
+
+body:has(#viewDevAdminDashboard.active) .m360-nav-pill,
+html.preload-dev-admin .m360-nav-pill {
+  display: none !important;
+}
+
+.header-tenant-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-login-tenant {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--ad-navy) !important;
+  border-radius: 11px !important;
+  padding: 0.54rem 1.15rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  transition: background 0.18s ease, transform 0.18s ease !important;
+}
+
+.btn-login-tenant:hover {
+  background: var(--ad-navy-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Theme Switcher Pill */
+.ticky-theme-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  color: var(--ad-navy);
+  border: 1px solid var(--ad-border);
+  border-radius: 11px;
+  padding: 0.48rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--ad-shadow-sm);
+  transition: all 0.18s ease;
+}
+
+.ticky-theme-switch-btn:hover {
+  background: var(--ad-ice);
+  border-color: #c5dcf8;
+  transform: translateY(-1px);
+}
+
+.ticky-theme-switch-btn .theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--ad-crimson) 50%, var(--ad-navy) 50%);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   2. LANDING VIEW (#viewWeatherHome) — ADING CLEAN WHITE SHEET + ICE WAVE HERO
+   ============================================================================ */
+#viewWeatherHome {
+  background: var(--ad-canvas) !important;
+}
+
+#viewWeatherHome .weather-home-section {
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 1.5rem 1.5rem 3rem !important;
+}
+
+/* Signature Ading White Rounded Hero Sheet with Soft Diagonal Ice-Blue Wave */
+.bmkg-hero-banner {
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse 68% 95% at 88% 30%, var(--ad-ice-deep) 0%, var(--ad-ice) 44%, rgba(255, 255, 255, 0) 76%),
+    #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 20px !important;
+  padding: 2.5rem 2.75rem 2rem !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.m360-hero-wireframe {
+  display: none !important;
+}
+
+.m360-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  gap: 2.25rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 980px) {
+  .m360-hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .bmkg-hero-banner { padding: 1.75rem 1.35rem !important; }
+}
+
+.bmkg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.bmkg-official-pill,
+.bmkg-live-indicator,
+.bmkg-badge-row .tag-badge {
+  background: #f9fafb !important;
+  color: var(--ad-body) !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 10px !important;
+  padding: 0.34rem 0.78rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.bmkg-badge-row .tag-badge {
+  color: #047857 !important;
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+.live-pulse {
+  background: var(--ad-crimson) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18) !important;
+}
+
+/* Signature Ading Deep Navy Bold Display Heading + Dual-Tone Red/Navy Accent Bar */
+.bmkg-title {
+  color: var(--ad-navy) !important;
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.16 !important;
+  margin-bottom: 0.9rem !important;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.bmkg-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 68px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ad-crimson) 0%, var(--ad-crimson) 48%, var(--ad-navy) 48%, var(--ad-navy) 100%);
+}
+
+.bmkg-subtitle {
+  color: var(--ad-muted) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.65 !important;
+  max-width: 600px !important;
+  margin-bottom: 1.4rem !important;
+}
+
+.m360-hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.m360-link-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.62rem 0.65rem 0.62rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: var(--ad-shadow-sm);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.m360-link-ghost:hover {
+  background: var(--ad-navy-hover) !important;
+  transform: translateY(-2px);
+}
+
+.m360-link-ghost .m360-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.bmkg-hero-actions .text-dim {
+  color: var(--ad-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+.bmkg-hero-actions strong {
+  color: var(--ad-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* Right Globe Card — Crisp Navy Telemetry Card */
+.m360-globe-card {
+  background: var(--ad-navy) !important;
+  border: 1px solid rgba(15, 41, 74, 0.15) !important;
+  border-radius: 18px !important;
+  padding: 1.35rem 1.25rem !important;
+  text-align: center;
+  color: #ffffff !important;
+  box-shadow: 0 18px 40px -18px rgba(15, 41, 74, 0.45) !important;
+}
+
+.m360-globe-canvas-wrap {
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto 0.75rem;
+  aspect-ratio: 1;
+}
+
+#m360GlobeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.m360-globe-caption {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.m360-globe-routes {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Early Warning Strip — Clean Enterprise Alert Bar */
+#bmkgEarlyWarningStrip {
+  margin-top: 1.5rem !important;
+  padding: 0.95rem 1.25rem !important;
+  border-radius: 14px !important;
+  background: #f9fafb !important;
+  border: 1px solid var(--ad-border) !important;
+  border-left: 4px solid var(--ad-crimson) !important;
+}
+
+#bmkgEarlyWarningStrip div[style*="font-weight: 700"] {
+  color: var(--ad-ink) !important;
+}
+
+#bmkgEarlyWarningStrip #bmkgWarningDesc {
+  color: var(--ad-muted) !important;
+}
+
+#btnToggleWeatherHold {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+  transition: opacity 0.18s ease, transform 0.18s ease !important;
+}
+
+#btnToggleWeatherHold:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* 4-Up KPI Stat Cards — Ading Crisp Minimal Sheets */
+.m360-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .m360-stats-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+.m360-stat-card {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 14px !important;
+  padding: 1.35rem 1.4rem !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.m360-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ad-shadow-hover) !important;
+}
+
+.m360-stat-num {
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  color: var(--ad-navy) !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.m360-stat-num span {
+  color: var(--ad-crimson) !important;
+}
+
+.m360-stat-label {
+  font-size: 0.8rem !important;
+  color: var(--ad-muted) !important;
+  line-height: 1.45 !important;
+}
+
+/* Section Eyebrows & Titles (Ading Uppercase Tracking Style) */
+.m360-section-eyebrow {
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--ad-crimson) !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.m360-section-heading {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem) !important;
+  font-weight: 600 !important;
+  color: var(--ad-navy) !important;
+  letter-spacing: -0.025em !important;
+  margin-bottom: 1.25rem !important;
+}
+
+/* Route Cards & Forecast Table */
+.bmkg-route-card,
+.bmkg-forecast-panel {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+.bmkg-route-card:hover {
+  box-shadow: var(--ad-shadow-hover) !important;
+}
+
+.bmkg-route-card h3 {
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+
+.bmkg-metric-box {
+  background: #f9fafb !important;
+  border: 1px solid var(--ad-border-soft) !important;
+  border-radius: 12px !important;
+}
+
+.bmkg-wave-val {
+  color: var(--ad-navy) !important;
+}
+
+.bmkg-forecast-table thead th {
+  background: #f9fafb !important;
+  color: var(--ad-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--ad-border) !important;
+}
+
+@media (max-width: 720px) {
+  .bmkg-forecast-table thead { display: none !important; }
+  .bmkg-forecast-table tbody,
+  .bmkg-forecast-table tbody tr { display: block !important; width: 100% !important; }
+  .bmkg-forecast-table tbody tr {
+    background: #ffffff !important;
+    border: 1px solid var(--ad-border) !important;
+    border-radius: 14px !important;
+    padding: 0.75rem 0.9rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .bmkg-forecast-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0 !important;
+    border-bottom: 1px solid var(--ad-border-soft) !important;
+    font-size: 0.82rem !important;
+    text-align: right;
+  }
+  .bmkg-forecast-table tbody td:last-child { border-bottom: none !important; }
+  .bmkg-forecast-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--ad-muted);
+    text-align: left;
+  }
+}
+
+/* Ecosystem Cards — Ading Clean Action Cards */
+.m360-ecosystem-section {
+  margin-bottom: 2.5rem;
+}
+
+.m360-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .m360-ecosystem-grid { grid-template-columns: 1fr; }
+}
+
+.m360-eco-card {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.m360-eco-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ad-shadow-hover) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.m360-eco-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--ad-ice);
+  color: var(--ad-navy);
+  border: 1px solid var(--ad-ice-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.m360-eco-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ad-navy);
+  margin-bottom: 0.35rem;
+}
+
+.m360-eco-card p {
+  font-size: 0.83rem;
+  color: var(--ad-muted);
+  line-height: 1.6;
+}
+
+.m360-eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ad-navy);
+  text-decoration: none;
+  padding: 0.44rem 0.95rem;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid var(--ad-border);
+  width: fit-content;
+  transition: all 0.18s ease;
+}
+
+.m360-eco-link:hover {
+  background: var(--ad-navy);
+  color: #ffffff;
+  border-color: var(--ad-navy);
+}
+
+/* Footer — Ading Deep Navy Corporate Footer */
+.m360-footer {
+  background: var(--ad-navy) !important;
+  color: #f8fafc !important;
+  padding: 2.75rem 2rem 2rem;
+  margin-top: 2rem;
+  border-top: 3px solid var(--ad-crimson);
+}
+
+.m360-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m360-footer-brand h3 {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.m360-footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.78);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.m360-footer-bottom {
+  max-width: 1280px;
+  margin: 1.25rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.65);
+}
+
+/* ============================================================================
+   3. COMPANY DASHBOARD (#viewCompanyDashboard) — ADING ENTERPRISE PORTAL
+   ============================================================================ */
+#viewCompanyDashboard .ticky-dashboard-canvas {
+  background: var(--ad-canvas) !important;
+  min-height: 100vh !important;
+}
+
+#viewCompanyDashboard .ticky-dashboard-window {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+}
+
+/* Clean Full-Width Single-Row White Topbar */
+#viewCompanyDashboard .ticky-sidebar {
+  background: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ad-border) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+  padding: 0.6rem 1.5rem !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+#viewCompanyDashboard .ticky-brand-row {
+  margin-right: 0.25rem !important;
+  flex-shrink: 0 !important;
+}
+
+#viewCompanyDashboard .ticky-brand-title {
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+  font-size: 0.98rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+#viewCompanyDashboard .ticky-nav-list {
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.15rem !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+
+#viewCompanyDashboard .ticky-nav-list::-webkit-scrollbar { display: none; }
+
+#viewCompanyDashboard .ticky-nav-left {
+  gap: 0.32rem !important;
+  white-space: nowrap !important;
+}
+
+#viewCompanyDashboard .ticky-nav-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item {
+  border-radius: 10px !important;
+  padding: 0.4rem 0.66rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  color: var(--ad-muted) !important;
+  border: 1px solid transparent !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: all 0.18s ease !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item:hover {
+  background: #f9fafb !important;
+  color: var(--ad-navy) !important;
+  border-color: var(--ad-border-soft) !important;
+}
+
+/* Signature Ading Deep Navy Active Nav Item */
+#viewCompanyDashboard .ticky-nav-item.active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item.active svg {
+  stroke: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+  #viewCompanyDashboard .ticky-sidebar {
+    padding: 0.55rem 0.9rem !important;
+    flex-wrap: wrap !important;
+  }
+  #viewCompanyDashboard .ticky-nav-list {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+  }
+}
+
+#viewCompanyDashboard .ticky-main-content,
+#viewCompanyDashboard .ticky-content-body,
+#viewCompanyDashboard .ticky-content-area {
+  background: transparent !important;
+}
+
+#viewCompanyDashboard .ticky-content-area {
+  padding: 0.45rem 1.5rem 2.25rem !important;
+}
+
+#viewCompanyDashboard .ticky-topbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0.55rem 1.5rem 0.35rem !important;
+}
+
+#viewCompanyDashboard .header-realtime-weather-widget,
+#viewCompanyDashboard .ticky-header-avatar {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+/* Crisp Ading White Sheets (1px #E4E7EC border, 14px radius) */
+#viewCompanyDashboard .ticky-white-card,
+#viewCompanyDashboard .dash-block-panel,
+#viewCompanyDashboard .ticky-kpi-card,
+#viewCompanyDashboard .ticky-card,
+#viewCompanyDashboard .dash-card,
+#viewCompanyDashboard .dash-table-card,
+#viewCompanyDashboard .ticky-chart-card,
+#viewCompanyDashboard .ticky-table-card,
+#viewCompanyDashboard .ticky-content-area > .tab-pane > div[style*="background: #ffffff"],
+#viewCompanyDashboard .ticky-content-area div[style*="border-radius: 14px"][style*="background: #ffffff"],
+#viewCompanyDashboard .ticky-content-area div[style*="border-radius: 12px"][style*="background: #ffffff"] {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Filter Statistik Armada Bar — Clean Ading White + Soft Ice Wave + Red/Navy Accent */
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) {
+  background:
+    radial-gradient(ellipse 45% 130% at 96% 50%, var(--ad-ice) 0%, rgba(255, 255, 255, 0) 75%),
+    #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-left: 4px solid var(--ad-navy) !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 1.25rem !important;
+  margin-bottom: 1.15rem !important;
+}
+
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) span {
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard #overviewVesselFilterPills button {
+  background: #f9fafb !important;
+  color: var(--ad-body) !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+  padding: 0.34rem 0.85rem !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #overviewVesselFilterPills button.active,
+#viewCompanyDashboard #overviewVesselFilterPills button[data-vessel-id="ALL"]:only-child,
+#viewCompanyDashboard #overviewVesselFilterPills button[style*="#7c3aed"],
+#viewCompanyDashboard #overviewVesselFilterPills button[style*="124, 58, 237"] {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+
+/* 6 KPI Cards — Crisp Enterprise Grid */
+#viewCompanyDashboard .ticky-kpi-grid {
+  gap: 1rem !important;
+  margin-bottom: 1.15rem !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-card {
+  padding: 1.25rem 1.35rem !important;
+  gap: 1rem !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ad-shadow-hover) !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-lbl {
+  color: var(--ad-muted) !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-val {
+  color: var(--ad-navy) !important;
+  font-size: 1.65rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* Uniform Clean Ading Icon Tiles */
+#viewCompanyDashboard .ticky-sq-icon,
+#viewCompanyDashboard .ticky-sq-purple,
+#viewCompanyDashboard .ticky-sq-lime,
+#viewCompanyDashboard .ticky-sq-red,
+#viewCompanyDashboard .ticky-sq-teal,
+#viewCompanyDashboard .ticky-sq-indigo,
+#viewCompanyDashboard .ticky-sq-violet {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-grid .ticky-kpi-card:last-child .ticky-sq-icon {
+  background: var(--ad-crimson-soft) !important;
+  color: var(--ad-crimson) !important;
+  border-color: #fecaca !important;
+}
+
+/* Dropdowns & View All */
+#overviewVesselFilterSelect,
+#chartVesselFilterSelect,
+#chartPeriodFilterSelect,
+#trendPeriodFilterSelect,
+#viewCompanyDashboard .ticky-dropdown-btn {
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  color: var(--ad-body) !important;
+  font-weight: 500 !important;
+  font-size: 0.75rem !important;
+  padding: 0.36rem 0.8rem !important;
+}
+
+#chartVesselFilterSelect {
+  max-width: 285px !important;
+}
+
+#viewCompanyDashboard .ticky-btn-view-all {
+  background: #f9fafb !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+  padding: 0.34rem 0.85rem !important;
+}
+
+#viewCompanyDashboard .ticky-btn-view-all:hover {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+
+/* Charts SVG — Deep Navy Primary + Soft Ice Fill */
+#viewCompanyDashboard .ticky-svg-chart #userStatsHatch line {
+  stroke: var(--ad-ice-deep) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart path[stroke="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart path[stroke*="#7c3aed"] {
+  stroke: var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart line[stroke="#c4b5fd"] {
+  stroke: #94a3b8 !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart circle[stroke="#7c3aed"] {
+  stroke: var(--ad-crimson) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart rect[fill="#f5f3ff"],
+#viewCompanyDashboard .ticky-svg-chart rect[fill*="#f5f3ff"] {
+  fill: var(--ad-ice) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart rect[fill="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart rect[fill*="#7c3aed"] {
+  fill: var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart text[fill="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart text[fill*="#7c3aed"] {
+  fill: var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard .ticky-chart-tooltip {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 26px -10px rgba(15, 41, 74, 0.45) !important;
+}
+
+#viewCompanyDashboard .ticky-tooltip-val { color: #ffffff !important; font-weight: 600 !important; }
+#viewCompanyDashboard .ticky-tooltip-sub { color: #cbd5e1 !important; }
+
+/* Unified Ading Tab Header Strip across ALL Company Tabs */
+#viewCompanyDashboard .dash-block-panel > .block-header,
+#paneSettings .block-header,
+#viewCompanyDashboard .scanner-offline-bar {
+  background:
+    radial-gradient(ellipse 45% 130% at 96% 45%, var(--ad-ice) 0%, rgba(255, 255, 255, 0) 76%),
+    #f9fafb !important;
+  border: 1px solid var(--ad-border) !important;
+  border-left: 4px solid var(--ad-navy) !important;
+  border-radius: 14px !important;
+  padding: 1.05rem 1.3rem !important;
+  margin-bottom: 1.2rem !important;
+}
+
+#viewCompanyDashboard .dash-block-panel > .block-header h4,
+#paneSettings .block-header h4 {
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard .dash-block-panel > .block-header .text-dim,
+#paneSettings .block-header .text-dim {
+  color: var(--ad-muted) !important;
+}
+
+/* Unified Currency Exchange Header + Default Rate Card */
+#paneCurrencyExchange .dash-block-panel > div:first-child {
+  background:
+    radial-gradient(ellipse 40% 130% at 96% 40%, var(--ad-ice) 0%, rgba(255, 255, 255, 0) 75%),
+    #f9fafb !important;
+  border: 1px solid var(--ad-border) !important;
+  border-left: 4px solid var(--ad-navy) !important;
+  border-bottom: 1px dashed var(--ad-border) !important;
+  border-radius: 14px 14px 0 0 !important;
+  padding: 1.15rem 1.4rem 0.95rem !important;
+  margin-bottom: 0 !important;
+}
+
+#paneCurrencyExchange .dash-block-panel > div:nth-child(2) {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-left: 4px solid var(--ad-crimson) !important;
+  border-top: none !important;
+  border-radius: 0 0 14px 14px !important;
+  padding: 1rem 1.4rem 1.2rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 1.4rem !important;
+  box-shadow: none !important;
+}
+
+#paneCurrencyExchange .dash-block-panel > div:nth-child(2) span[style*="#dcfce7"] {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+  border-radius: 8px !important;
+}
+
+#paneCurrencyExchange #heroMyrToIdrDisplay { color: var(--ad-navy) !important; font-weight: 600 !important; }
+#paneCurrencyExchange #heroInverseDisplay { color: var(--ad-crimson) !important; font-weight: 500 !important; }
+
+/* Legacy Inline Color Sweep -> Ading Deep Navy / Crimson / Neutral */
+#viewCompanyDashboard .step-num-badge[style*="#0284c7"],
+#viewCompanyDashboard .step-num-badge[style*="#16a34a"] {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+}
+
+#btnTixCalToday {
+  background: var(--ad-navy) !important;
+  border: 1px solid var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+}
+
+#tixTripFareLabel,
+#viewCompanyDashboard [style*="color: #ea580c"],
+#viewCompanyDashboard [style*="color: #0284c7"],
+#viewCompanyDashboard [style*="color:#0284c7"],
+#viewCompanyDashboard [style*="color: #0369a1"],
+#viewCompanyDashboard [style*="color: #7c3aed"],
+#viewCompanyDashboard [style*="color:#7c3aed"],
+#viewCompanyDashboard [style*="color: #6d28d9"],
+#viewCompanyDashboard [style*="color: #4f46e5"],
+#viewCompanyDashboard [style*="color: #6366f1"],
+#viewCompanyDashboard [style*="color: #8b5cf6"],
+#viewCompanyDashboard [style*="color: #0d9488"] {
+  color: var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard [style*="background: #f5f3ff"],
+#viewCompanyDashboard [style*="background: #ede9fe"],
+#viewCompanyDashboard [style*="background: #f0f9ff"],
+#viewCompanyDashboard [style*="background: #e0f2fe"],
+#viewCompanyDashboard [style*="background: #fef3c7"],
+#viewCompanyDashboard [style*="background: #fffbeb"],
+#viewCompanyDashboard [style*="background: #f0fdf4"],
+#viewCompanyDashboard [style*="background: #ecfdf5"] {
+  background: var(--ad-ice) !important;
+  border-color: var(--ad-ice-deep) !important;
+}
+
+#viewCompanyDashboard #ticketingCompBadge,
+#viewCompanyDashboard .tag-badge[style*="#7c3aed"],
+#viewCompanyDashboard .tag-badge[style*="124, 58, 237"] {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border-color: var(--ad-ice-deep) !important;
+}
+
+#viewCompanyDashboard button[style*="#7c3aed"],
+#viewCompanyDashboard button[style*="#6d28d9"],
+#viewCompanyDashboard button[style*="#8b5cf6"],
+#viewCompanyDashboard button[style*="#4f46e5"],
+#viewCompanyDashboard button[style*="#0284c7"],
+#viewCompanyDashboard button[style*="#0369a1"],
+#viewCompanyDashboard button[style*="#0d9488"],
+#viewCompanyDashboard button[style*="#16a34a"],
+#viewCompanyDashboard button[style*="#15803d"],
+#viewCompanyDashboard .btn-primary-action,
+#viewCompanyDashboard .btn-submit-action,
+#viewCompanyDashboard .btn-primary-block {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+  transition: transform 0.16s ease, background 0.16s ease !important;
+}
+
+#viewCompanyDashboard button[style*="#7c3aed"]:hover,
+#viewCompanyDashboard button[style*="#6d28d9"]:hover,
+#viewCompanyDashboard button[style*="#8b5cf6"]:hover,
+#viewCompanyDashboard button[style*="#4f46e5"]:hover,
+#viewCompanyDashboard button[style*="#0284c7"]:hover,
+#viewCompanyDashboard button[style*="#0369a1"]:hover,
+#viewCompanyDashboard button[style*="#0d9488"]:hover,
+#viewCompanyDashboard button[style*="#16a34a"]:hover,
+#viewCompanyDashboard button[style*="#15803d"]:hover,
+#viewCompanyDashboard .btn-primary-action:hover,
+#viewCompanyDashboard .btn-submit-action:hover,
+#viewCompanyDashboard .btn-primary-block:hover {
+  background: var(--ad-navy-hover) !important;
+  transform: translateY(-1px);
+}
+
+#viewCompanyDashboard h2,
+#viewCompanyDashboard h3,
+#viewCompanyDashboard h4 {
+  color: var(--ad-navy);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+#viewCompanyDashboard .dash-table thead th {
+  background: #f9fafb !important;
+  color: var(--ad-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--ad-border) !important;
+}
+
+#viewCompanyDashboard .dash-table tbody tr:hover td {
+  background: #f9fafb !important;
+}
+
+/* Passenger Entry Action Bar */
+#viewCompanyDashboard #tixPaxCountBadge,
+#viewCompanyDashboard #btnTixScanPassportMobile,
+#viewCompanyDashboard #btnTixAddPassengerRow,
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats,
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  border-radius: 10px !important;
+  height: 29px !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3rem !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #tixPaxCountBadge,
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  display: inline-flex !important;
+}
+
+#viewCompanyDashboard #tixPaxCountBadge {
+  background: #f9fafb !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-border) !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard #btnTixScanPassportMobile,
+#viewCompanyDashboard #btnTixAddPassengerRow,
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard #btnTixScanPassportMobile:hover,
+#viewCompanyDashboard #btnTixAddPassengerRow:hover,
+#viewCompanyDashboard #btnTixSaveDraftSeats:hover,
+#viewCompanyDashboard #btnTixRestoreDraftSeats:hover {
+  background: var(--ad-crimson) !important;
+  border-color: var(--ad-crimson) !important;
+}
+
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  background: #ffffff !important;
+  color: var(--ad-muted) !important;
+  border: 1px solid var(--ad-border) !important;
+}
+
+/* Gate Scanner QR Buttons */
+#viewCompanyDashboard #btnToggleOfflineMode {
+  border-radius: 10px !important;
+  padding: 0.4rem 0.9rem !important;
+  background: #ffffff !important;
+  color: var(--ad-body) !important;
+  border: 1px solid var(--ad-border) !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard #btnSyncOfflineScans {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+  border-radius: 10px !important;
+  padding: 0.4rem 0.95rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #btnScanCode {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1.45rem !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard #btnScanCode:hover {
+  background: var(--ad-navy-hover) !important;
+}
+
+/* Manifest Action Buttons */
+#viewCompanyDashboard #btnExportManifestCsv,
+#viewCompanyDashboard #btnOpenOfficialManifestPrint,
+#viewCompanyDashboard #btnOpenBulkTransferModal,
+#viewCompanyDashboard #btnDirectPrintSelectedTickets {
+  border-radius: 10px !important;
+  padding: 0.44rem 0.95rem !important;
+  font-size: 0.74rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #btnExportManifestCsv {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+}
+
+#viewCompanyDashboard #btnOpenOfficialManifestPrint {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard #btnOpenBulkTransferModal {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--ad-crimson) !important;
+}
+
+#viewCompanyDashboard #btnDirectPrintSelectedTickets {
+  background: #ffffff !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-border) !important;
+}
+
+/* Settings Tab (#paneSettings) */
+#paneSettings .settings-sub-tab {
+  border-radius: 10px !important;
+  padding: 0.5rem 1.1rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  background: #ffffff !important;
+  color: var(--ad-muted) !important;
+  border: 1px solid var(--ad-border) !important;
+  box-shadow: none !important;
+}
+
+#paneSettings .settings-sub-tab.active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+
+#paneSettings .block-header .tag-badge {
+  background: #ffffff !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 8px !important;
+}
+
+#paneSettings .settings-card-box {
+  background: #ffffff !important;
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+#paneSettings .settings-ic {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+  border-radius: 10px !important;
+}
+
+#paneSettings div:has(> #settingCompanyPhotoPreview) {
+  border-color: var(--ad-navy) !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+#paneSettings #btnRemoveCompanyPhoto,
+#paneSettings .btn-cancel,
+#paneSettings .btn-quick-avatar {
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: var(--ad-body) !important;
+  border: 1px solid var(--ad-border) !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard .form-input {
+  border-radius: 10px !important;
+  border-color: var(--ad-border) !important;
+}
+
+#viewCompanyDashboard .form-input:focus {
+  border-color: var(--ad-navy) !important;
+  box-shadow: 0 0 0 3px rgba(15, 41, 74, 0.12) !important;
+}
+
+/* ============================================================================
+   4. DEVELOPER MODE (#viewDevAdminDashboard) — ADING EXECUTIVE NAVY
+   ============================================================================ */
+#viewDevAdminDashboard {
+  background: var(--dt-dark-showcase) !important;
+  color: #f8fafc !important;
+  padding: 1.75rem 2rem 4rem !important;
+}
+
+#viewDevAdminDashboard > div {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+#viewDevAdminDashboard > div > div:first-child {
+  background: rgba(15, 41, 74, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top: 3px solid var(--ad-crimson) !important;
+  border-radius: 18px !important;
+  padding: 1.65rem 1.85rem 1.35rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#viewDevAdminDashboard h2 {
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard > div > div:first-child p {
+  color: rgba(226, 232, 240, 0.82) !important;
+  font-size: 0.84rem !important;
+}
+
+/* Symmetrical Single-Row Compact Toolbar Pill Rail */
+#viewDevAdminDashboard > div > div:first-child > div:last-child {
+  background: rgba(11, 27, 50, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.42rem 0.65rem;
+  gap: 0.35rem !important;
+  margin-top: 0.4rem;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  align-items: center !important;
+}
+
+#devAdminActiveIdentityBadge,
+#btnOpenDevCredsModal,
+#btnRefreshDevAdmin,
+#btnOpenDevBackupModal,
+#btnClearAllDevDatabase,
+#btnLogoutDevAdmin {
+  border-radius: 10px !important;
+  height: 30px !important;
+  padding: 0 0.72rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.28rem !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#devAdminActiveIdentityBadge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+#devAdminActiveIdentityBadge strong {
+  color: #93c5fd !important;
+  font-weight: 600 !important;
+}
+
+#btnOpenDevCredsModal {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+#btnRefreshDevAdmin {
+  background: rgba(11, 27, 50, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}
+
+#btnLogoutDevAdmin {
+  background: #ffffff !important;
+  color: var(--ad-crimson) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(2) > div,
+#viewDevAdminDashboard > div > div:nth-child(n+3) {
+  background: rgba(11, 27, 50, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 16px !important;
+}
+
+/* ============================================================================
+   5. MODALS (#modalCompanyAuth & Dev Modals)
+   ============================================================================ */
+.modal-window {
+  border-radius: 18px !important;
+}
+
+#modalCompanyAuth .modal-window {
+  border: 1px solid var(--ad-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 55px -16px rgba(15, 41, 74, 0.28) !important;
+}
+
+#modalCompanyAuth .auth-tab-btn {
+  border-radius: 10px !important;
+}
+
+#modalCompanyAuth .auth-tab-btn.active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+}
+
+#modalCompanyAuth #btnLoginSubmit,
+#modalCompanyAuth #btnRegisterSubmit {
+  background: var(--ad-navy) !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  box-shadow: var(--ad-shadow-sm) !important;
+}
+
+#modalCompanyAuth div[style*="#f5f3ff"],
+#modalCompanyAuth div[style*="#ede9fe"],
+#modalCompanyAuth div[style*="rgba(124, 58, 237"] {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+}
+
+#modalCompanyAuth input[type="checkbox"] {
+  accent-color: var(--ad-navy) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
