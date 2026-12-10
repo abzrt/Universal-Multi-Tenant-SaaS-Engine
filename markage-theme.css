@@ -1121,15 +1121,16 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   font-weight: 400 !important;
 }
 
-/* Action Toolbar Pill Rail inside Hero Banner (Compact - no horizontal scroll) */
+/* Action Toolbar Pill Rail inside Hero Banner (Compact & symmetrical left/right padding) */
 #viewDevAdminDashboard > div > div:first-child > div:last-child {
   background: rgba(5, 7, 13, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(14px);
   border-radius: 16px;
-  padding: 0.35rem 0.5rem;
+  padding: 0.45rem 0.65rem;
   gap: 0.35rem !important;
   margin-top: 0.25rem;
+  justify-content: space-between !important;
   flex-wrap: wrap !important;
   overflow-x: visible !important;
   align-items: center !important;
