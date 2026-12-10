@@ -1,0 +1,2043 @@
+/* ============================================================================
+   TICKYTECH — DETAILD-INSPIRED SAAS UI/UX DESIGN SYSTEM
+   Mint-Ice Hero · Cobalt-to-Obsidian Feature Band · Charcoal & Vivid Azure Pills
+   Applies uniformly to Landing, Company Dashboard, Developer Mode, and Modals.
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Detaild Core Palette (Exact Match to Hero Screenshot) */
+  --dt-blue: #0070f3;
+  --dt-blue-hover: #005ad1;
+  --dt-cobalt: #0052cc;
+  --dt-mint: #b8efe8;
+  --dt-ice: #e8f2fc;
+  --dt-surface: #f4f7fb;
+  --dt-white: #ffffff;
+  --dt-charcoal: #12151a;
+
+  /* Override ALL Legacy style.css CSS Variables to Detaild Palette */
+  --bg-dark: #f4f7fb;
+  --bg-body: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #eef5ff;
+  --bg-card-subtle: #f4f7fb;
+  --border-line: rgba(12, 15, 20, 0.08);
+  --border-focus: #0070f3;
+  --primary-blue: #0070f3;
+  --primary-blue-hover: #005ad1;
+  --primary-cyan: #0070f3;
+  --accent-purple: #0070f3;
+  --accent-gold: #12151a;
+  --accent-green: #0070f3;
+  --primary-emerald: #0070f3;
+  --text-main: #0c0f14;
+  --text-dim: #5b6472;
+  --text-muted: #5b6472;
+  --dt-ink: #0c0f14;
+  --dt-body: #1f2937;
+  --dt-muted: #525d6d;
+  --dt-border: rgba(12, 15, 20, 0.08);
+  --dt-shadow-sm: 0 2px 8px -2px rgba(12, 15, 20, 0.06);
+  --dt-shadow-card: 0 10px 30px -14px rgba(12, 15, 20, 0.12), 0 1px 3px rgba(12, 15, 20, 0.04);
+  --dt-shadow-hover: 0 18px 42px -14px rgba(0, 112, 243, 0.2), 0 4px 12px rgba(12, 15, 20, 0.06);
+
+  /* Signature Gradients */
+  --dt-hero-grad: linear-gradient(122deg, #b8efe8 0%, #d4ecfa 38%, #e4f0fd 72%, #f1f6fe 100%);
+  --dt-band-grad: linear-gradient(112deg, #0066ff 0%, #0a42a8 38%, #101929 72%, #0c0f14 100%);
+  --dt-dark-showcase: radial-gradient(circle at 82% 88%, #0066ff 0%, #083380 42%, #0c0f14 82%);
+
+  /* Override base tokens seamlessly */
+  --primary-blue: #0070f3;
+  --primary-blue-hover: #005ad1;
+  --primary-cyan: #0070f3;
+  --accent-purple: #0070f3;
+  --text-main: #0c0f14;
+  --text-dim: #525d6d;
+  --text-muted: #525d6d;
+  --bg-body: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f4f7fb;
+  --border-line: rgba(12, 15, 20, 0.08);
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#m360Hero, #m360Routes, #m360Forecast, #m360Platform {
+  scroll-margin-top: 110px;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  background: var(--dt-surface);
+  color: var(--dt-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, button, input, select, textarea {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: -9999px;
+  z-index: 9999;
+  background: var(--dt-charcoal);
+  color: #ffffff;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 14px;
+  outline: 2px solid var(--dt-blue);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   1. DETAILD FLOATING WHITE CAPSULE NAVBAR
+   ============================================================================ */
+.global-navbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 0.9rem 1.25rem 0.5rem !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.global-navbar .site-container {
+  max-width: 1240px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(12, 15, 20, 0.07);
+  border-radius: 999px;
+  padding: 0.5rem 0.7rem 0.5rem 1.25rem !important;
+  box-shadow: 0 10px 30px -12px rgba(12, 15, 20, 0.14);
+}
+
+.global-navbar .brand-name {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em;
+  color: var(--dt-ink) !important;
+}
+
+.global-navbar .brand-sub {
+  font-size: 0.62rem !important;
+  letter-spacing: 0.1em !important;
+  color: var(--dt-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* Center clean text nav inside capsule */
+.m360-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.m360-nav-pill a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--dt-muted);
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.m360-nav-pill a:hover,
+.m360-nav-pill a.active {
+  background: var(--dt-surface);
+  color: var(--dt-ink);
+}
+
+.m360-nav-pill a.active:hover {
+  background: var(--dt-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Hide landing nav links in Developer Mode / Company Portal */
+html.preload-dev-admin .m360-nav-pill,
+body.in-dev-admin .m360-nav-pill,
+body:has(#viewDevAdminDashboard.active) .m360-nav-pill,
+html.preload-company-portal .m360-nav-pill,
+body.in-company-portal .m360-nav-pill,
+body:has(#viewCompanyDashboard.active) .m360-nav-pill {
+  display: none !important;
+}
+
+/* Detaild Signature Charcoal-Black Right CTA Pill */
+.btn-login-tenant {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.58rem 1.25rem !important;
+  font-weight: 500 !important;
+  font-size: 0.82rem !important;
+  box-shadow: 0 6px 18px -6px rgba(12, 15, 20, 0.35) !important;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+
+.btn-login-tenant:hover {
+  background: var(--dt-blue) !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .global-navbar {
+    padding: 0.65rem 0.75rem 0.35rem !important;
+  }
+  .global-navbar .site-container {
+    border-radius: 22px;
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+    padding: 0.6rem 0.85rem !important;
+  }
+  .m360-nav-pill {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid rgba(12, 15, 20, 0.06);
+    padding-top: 0.4rem;
+  }
+  .m360-nav-pill a {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.65rem;
+  }
+  .btn-login-tenant {
+    padding: 0.46rem 0.88rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+/* ============================================================================
+   2. LANDING PAGE (#viewWeatherHome) — DETAILD MINT-ICE HERO + COBALT BAND
+   ============================================================================ */
+#viewWeatherHome {
+  background: #ffffff;
+}
+
+#viewWeatherHome .weather-home-section {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0 !important;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Signature Detaild Soft Mint-to-Ice-Blue Hero */
+.bmkg-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--dt-hero-grad) !important;
+  border: 1px solid rgba(0, 112, 243, 0.1) !important;
+  border-radius: 28px !important;
+  padding: 2.75rem 2.75rem 2.25rem !important;
+  color: var(--dt-ink) !important;
+  box-shadow: 0 20px 55px -28px rgba(0, 112, 243, 0.25) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.m360-hero-wireframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.m360-hero-wireframe circle,
+.m360-hero-wireframe line,
+.m360-hero-wireframe rect {
+  stroke: rgba(0, 112, 243, 0.28) !important;
+}
+
+.m360-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.85fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .bmkg-hero-banner {
+    padding: 1.75rem 1.25rem 1.5rem !important;
+    border-radius: 22px !important;
+  }
+  .m360-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.bmkg-hero-banner .bmkg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.bmkg-hero-banner .bmkg-official-pill {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(12, 15, 20, 0.08) !important;
+  color: var(--dt-ink) !important;
+  border-radius: 999px !important;
+  padding: 0.34rem 0.85rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  box-shadow: var(--dt-shadow-sm);
+}
+
+.bmkg-hero-banner .bmkg-live-indicator {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(12, 15, 20, 0.08) !important;
+  color: var(--dt-body) !important;
+  border-radius: 999px !important;
+  padding: 0.34rem 0.85rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+}
+
+.bmkg-hero-banner .tag-badge {
+  background: #ffffff !important;
+  border: 1px solid rgba(4, 120, 87, 0.28) !important;
+  color: #065f46 !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+}
+
+/* Bold Crisp Black Hero Headline (Detaild Signature) */
+.bmkg-hero-banner .bmkg-title {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: clamp(2rem, 3.6vw, 3.15rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--dt-ink) !important;
+  margin-bottom: 0.95rem !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--dt-ink) !important;
+}
+
+.bmkg-hero-banner .bmkg-subtitle {
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.62 !important;
+  color: var(--dt-muted) !important;
+  max-width: 580px !important;
+  margin-bottom: 1.45rem !important;
+}
+
+/* Detaild Primary Blue Pill CTA with Embedded White Circle Arrow */
+.m360-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.m360-link-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.32rem 0.35rem 0.32rem 1.25rem;
+  border-radius: 999px;
+  background: var(--dt-blue);
+  border: 1px solid var(--dt-blue);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(0, 112, 243, 0.5);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+.m360-link-ghost .m360-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--dt-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.m360-link-ghost:hover {
+  background: var(--dt-blue-hover);
+  border-color: var(--dt-blue-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.m360-link-ghost:hover .m360-arrow {
+  transform: translate(2px, -2px);
+}
+
+.bmkg-hero-banner .bmkg-hero-actions .text-dim,
+.bmkg-hero-banner .bmkg-hero-actions strong {
+  color: var(--dt-muted) !important;
+  font-size: 0.78rem !important;
+}
+
+.bmkg-hero-banner .bmkg-hero-actions strong {
+  color: var(--dt-ink) !important;
+  font-weight: 600;
+}
+
+/* Right Column: Detaild Floating SaaS Telemetry Deck */
+.m360-globe-card {
+  position: relative;
+  background: var(--dt-band-grad);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 24px 50px -18px rgba(12, 15, 20, 0.35);
+}
+
+.m360-globe-canvas-wrap {
+  position: relative;
+  width: 225px;
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+#m360GlobeCanvas {
+  width: 225px;
+  height: 225px;
+  display: block;
+}
+
+.m360-globe-caption {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.m360-globe-routes {
+  font-size: 0.84rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Detaild Dark Cobalt-to-Obsidian Feature / Alert Strip */
+#bmkgEarlyWarningStrip {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem !important;
+  padding: 1rem 1.35rem !important;
+  border-radius: 20px !important;
+  background: var(--dt-band-grad) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 18px 40px -18px rgba(12, 15, 20, 0.45);
+}
+
+#bmkgEarlyWarningStrip div {
+  color: #ffffff !important;
+}
+
+#bmkgEarlyWarningStrip #bmkgWarningDesc {
+  color: rgba(226, 232, 240, 0.82) !important;
+}
+
+#btnToggleWeatherHold {
+  border-radius: 999px !important;
+  padding: 0.52rem 1.15rem !important;
+  font-weight: 500 !important;
+  background: #ffffff !important;
+  color: var(--dt-ink) !important;
+  border: none !important;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+#btnToggleWeatherHold:hover {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Detaild 4-Step / 4-Metric Ice-Top White Cards */
+.m360-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .m360-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.m360-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--dt-border);
+  border-radius: 20px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--dt-shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
+}
+
+.m360-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0070f3, #7dd3fc);
+}
+
+.m360-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--dt-shadow-hover);
+}
+
+.m360-stat-num {
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--dt-ink);
+  line-height: 1.1;
+}
+
+.m360-stat-num span {
+  color: var(--dt-blue);
+  font-weight: 600;
+}
+
+.m360-stat-label {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--dt-muted);
+  font-weight: 400;
+}
+
+/* Section Headers */
+.m360-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dt-blue);
+  margin-bottom: 0.4rem;
+}
+
+.m360-section-heading {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--dt-ink);
+  line-height: 1.18;
+  margin-bottom: 0.5rem;
+}
+
+/* Route Cards (Detaild Crisp White Card with Ice-Blue Metric Stage) */
+.weather-routes-deck {
+  gap: 1.4rem !important;
+  margin-bottom: 2.5rem !important;
+}
+
+.weather-route-card {
+  background: #ffffff !important;
+  border: 1px solid var(--dt-border) !important;
+  border-radius: 22px !important;
+  padding: 1.75rem !important;
+  box-shadow: var(--dt-shadow-card) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
+}
+
+.weather-route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dt-shadow-hover) !important;
+}
+
+.weather-route-card .route-geo-title {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  color: var(--dt-ink) !important;
+}
+
+.weather-route-card .route-waters-name {
+  color: var(--dt-muted) !important;
+}
+
+.weather-route-card .weather-card-hero-metric {
+  background: linear-gradient(135deg, #eef6ff 0%, #f4f7fb 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.1) !important;
+  border-radius: 16px !important;
+}
+
+.weather-route-card .wave-highlight .value {
+  color: var(--dt-blue) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em;
+}
+
+.weather-route-card .weather-sub-cell {
+  background: var(--dt-surface) !important;
+  border: 1px solid var(--dt-border) !important;
+  border-radius: 14px !important;
+}
+
+.weather-route-card .weather-advisory-note {
+  background: #f0f7ff !important;
+  border: 1px solid rgba(0, 112, 243, 0.16) !important;
+  border-radius: 14px !important;
+  color: var(--dt-body) !important;
+}
+
+.safety-status-pill {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.safety-status-pill.safe,
+.safety-status-pill.safe span,
+.status-pill.paid {
+  color: #065f46 !important;
+}
+
+.weather-route-card .wave-highlight .desc,
+.weather-route-card .tag-badge[style*="#059669"] {
+  color: #047857 !important;
+}
+
+/* 3-Day Forecast Card */
+.bmkg-forecast-block {
+  background: #ffffff !important;
+  border: 1px solid var(--dt-border) !important;
+  border-radius: 22px !important;
+  padding: 1.75rem !important;
+  box-shadow: var(--dt-shadow-card) !important;
+  margin-bottom: 2.5rem !important;
+}
+
+.bmkg-forecast-block h4 {
+  font-weight: 600 !important;
+  font-size: 1.28rem !important;
+  letter-spacing: -0.025em;
+  color: var(--dt-ink) !important;
+}
+
+.bmkg-forecast-table thead th {
+  background: var(--dt-surface) !important;
+  color: var(--dt-muted) !important;
+  font-weight: 600 !important;
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--dt-border) !important;
+}
+
+.bmkg-forecast-table tbody tr:hover td {
+  background: rgba(0, 112, 243, 0.03) !important;
+}
+
+@media (max-width: 720px) {
+  .bmkg-forecast-block {
+    padding: 1.25rem 1rem !important;
+  }
+  .bmkg-forecast-block > .flex-between {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.65rem !important;
+  }
+  .bmkg-forecast-block .tag-badge {
+    white-space: nowrap !important;
+  }
+  .bmkg-forecast-table thead { display: none; }
+  .bmkg-forecast-table, .bmkg-forecast-table tbody, .bmkg-forecast-table tr, .bmkg-forecast-table td {
+    display: block;
+    width: 100%;
+  }
+  .bmkg-forecast-table tbody tr {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: 16px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .bmkg-forecast-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.36rem 0 !important;
+    border-bottom: 1px solid rgba(12, 15, 20, 0.05) !important;
+    font-size: 0.82rem !important;
+    text-align: right;
+  }
+  .bmkg-forecast-table tbody td:last-child { border-bottom: none !important; }
+  .bmkg-forecast-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--dt-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Detaild Ecosystem / Step Cards */
+.m360-ecosystem-section {
+  margin-bottom: 3rem;
+}
+
+.m360-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .m360-ecosystem-grid { grid-template-columns: 1fr; }
+}
+
+.m360-eco-card {
+  background: #ffffff;
+  border: 1px solid var(--dt-border);
+  border-radius: 22px;
+  padding: 1.6rem;
+  box-shadow: var(--dt-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
+}
+
+.m360-eco-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dt-shadow-hover);
+}
+
+.m360-eco-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--dt-charcoal);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.m360-eco-card h3 {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--dt-ink);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.m360-eco-card p {
+  font-size: 0.84rem;
+  color: var(--dt-muted);
+  line-height: 1.6;
+}
+
+.m360-eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.44rem 1rem;
+  border-radius: 999px;
+  background: var(--dt-charcoal);
+  width: fit-content;
+  transition: background 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.m360-eco-link:hover {
+  background: var(--dt-blue);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Detaild Dark Showcase Footer */
+.m360-footer {
+  background: var(--dt-dark-showcase);
+  color: #f8fafc;
+  padding: 3.25rem 2rem 2.25rem;
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.m360-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.m360-footer-brand h3 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.m360-footer-brand p {
+  font-size: 0.86rem;
+  color: rgba(226, 232, 240, 0.78);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.m360-footer-bottom {
+  max-width: 1280px;
+  margin: 1.35rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+/* ============================================================================
+   3. COMPANY DASHBOARD (#viewCompanyDashboard) — DETAILD HIGH-CRAFT SAAS UI
+   ============================================================================ */
+#viewCompanyDashboard .ticky-dashboard-canvas {
+  background: linear-gradient(135deg, #dff6f3 0%, #e6f2fc 32%, #f4f7fb 64%, #f7f9fc 100%) !important;
+  min-height: 100vh !important;
+}
+
+#viewCompanyDashboard .ticky-dashboard-window {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+}
+
+/* Clean Full-Width Single-Row Top Navigation Bar (No Outer Pill Ends) */
+#viewCompanyDashboard .ticky-sidebar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(12, 15, 20, 0.08) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+  padding: 0.6rem 1.5rem !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  box-shadow: 0 4px 18px -12px rgba(12, 15, 20, 0.1) !important;
+}
+
+#viewCompanyDashboard .ticky-brand-row {
+  margin-right: 0.25rem !important;
+  flex-shrink: 0 !important;
+}
+
+#viewCompanyDashboard .ticky-brand-title {
+  color: var(--dt-ink) !important;
+  font-weight: 600 !important;
+  font-size: 0.98rem !important;
+  letter-spacing: -0.025em !important;
+}
+
+#viewCompanyDashboard .ticky-nav-list {
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 0.12rem !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+
+#viewCompanyDashboard .ticky-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+#viewCompanyDashboard .ticky-nav-left {
+  gap: 0.32rem !important;
+  white-space: nowrap !important;
+}
+
+#viewCompanyDashboard .ticky-nav-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item {
+  border-radius: 999px !important;
+  padding: 0.38rem 0.62rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  color: var(--dt-muted) !important;
+  border: 1px solid transparent !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item:hover {
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+}
+
+/* Signature Detaild Charcoal-Black Active Nav Pill */
+#viewCompanyDashboard .ticky-nav-item.active {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+  box-shadow: 0 6px 16px -6px rgba(12, 15, 20, 0.35) !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item.active svg {
+  stroke: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+  #viewCompanyDashboard .ticky-sidebar {
+    border-radius: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    padding: 0.55rem 0.9rem !important;
+    flex-wrap: wrap !important;
+  }
+  #viewCompanyDashboard .ticky-nav-list {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+  }
+}
+
+#viewCompanyDashboard .ticky-main-content,
+#viewCompanyDashboard .ticky-content-body,
+#viewCompanyDashboard .ticky-content-area {
+  background: transparent !important;
+}
+
+#viewCompanyDashboard .ticky-content-area {
+  padding: 0.35rem 1.5rem 2.25rem !important;
+}
+
+/* Compact Utility Row (No Wasted Dead Space Below Navbar) */
+#viewCompanyDashboard .ticky-topbar {
+  background: transparent !important;
+  border-bottom: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0.5rem 1.5rem 0.35rem !important;
+}
+
+#viewCompanyDashboard .header-realtime-weather-widget {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(12, 15, 20, 0.08) !important;
+  box-shadow: 0 6px 18px -10px rgba(12, 15, 20, 0.12) !important;
+}
+
+#viewCompanyDashboard .ticky-header-avatar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(12, 15, 20, 0.08) !important;
+  box-shadow: 0 6px 18px -10px rgba(12, 15, 20, 0.12) !important;
+}
+
+/* Crisp Detaild White Cards across ALL Company Tabs */
+#viewCompanyDashboard .ticky-white-card,
+#viewCompanyDashboard .dash-block-panel,
+#viewCompanyDashboard .ticky-kpi-card,
+#viewCompanyDashboard .ticky-card,
+#viewCompanyDashboard .dash-card,
+#viewCompanyDashboard .dash-table-card,
+#viewCompanyDashboard .ticky-chart-card,
+#viewCompanyDashboard .ticky-table-card,
+#viewCompanyDashboard .ticky-content-area > .tab-pane > div[style*="background: #ffffff"],
+#viewCompanyDashboard .ticky-content-area div[style*="border-radius: 14px"][style*="background: #ffffff"],
+#viewCompanyDashboard .ticky-content-area div[style*="border-radius: 12px"][style*="background: #ffffff"] {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 15, 20, 0.07) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 28px -16px rgba(12, 15, 20, 0.1) !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+/* SS1: Ice-Mint Filter Statistik Armada Bar */
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 52%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.12) !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 1.25rem !important;
+  margin-bottom: 1.15rem !important;
+  box-shadow: 0 10px 26px -16px rgba(12, 15, 20, 0.1) !important;
+}
+
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) span {
+  color: var(--dt-ink) !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard #overviewVesselFilterPills button {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+  padding: 0.32rem 0.85rem !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #overviewVesselFilterPills button.active,
+#viewCompanyDashboard #overviewVesselFilterPills button[data-vessel-id="ALL"]:only-child,
+#viewCompanyDashboard #overviewVesselFilterPills button[style*="#7c3aed"],
+#viewCompanyDashboard #overviewVesselFilterPills button[style*="124, 58, 237"] {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 16px -6px rgba(12, 15, 20, 0.28) !important;
+}
+
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) #overviewVesselFilterSelect {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 15, 20, 0.12) !important;
+  color: var(--dt-ink) !important;
+}
+
+#viewCompanyDashboard .ticky-white-card:has(#overviewVesselFilterPills) #overviewVesselFilterSelect option {
+  background: #ffffff;
+  color: var(--dt-ink);
+}
+
+/* Clean, Calm Detaild 6-KPI Bento Grid (No Clipping Top Lines!) */
+#viewCompanyDashboard .ticky-kpi-grid {
+  gap: 1rem !important;
+  margin-bottom: 1.15rem !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.3rem 1.45rem !important;
+  gap: 1rem !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -16px rgba(12, 15, 20, 0.14) !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-lbl {
+  color: var(--dt-muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  margin-bottom: 0.15rem !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-val {
+  color: var(--dt-ink) !important;
+  font-size: 1.65rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.1 !important;
+}
+
+/* Refined Soft Detaild Icon Tiles (Cohesive Neutral & Cobalt) */
+#viewCompanyDashboard .ticky-sq-icon {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 14px !important;
+  background: #f1f5fb !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.06) !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard .ticky-sq-purple,
+#viewCompanyDashboard .ticky-sq-teal {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard .ticky-sq-lime,
+#viewCompanyDashboard .ticky-sq-indigo {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard .ticky-sq-red {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+/* SS2: Card #6 Total Pendapatan Tiket — Clean White Matching Other 5 KPI Cards */
+#viewCompanyDashboard .ticky-kpi-grid .ticky-kpi-card:last-child {
+  background: #ffffff !important;
+  border-color: rgba(12, 15, 20, 0.07) !important;
+  box-shadow: 0 10px 28px -16px rgba(12, 15, 20, 0.1) !important;
+}
+
+#viewCompanyDashboard .ticky-kpi-grid .ticky-kpi-card:last-child .ticky-sq-icon {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+/* Vessel Filter Pills & Dropdowns (Other Tabs) */
+#ticketingVesselFilterPills button,
+#viewCompanyDashboard .btn-overview-vessel-pill {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: 0.76rem !important;
+  padding: 0.36rem 0.9rem !important;
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  box-shadow: none !important;
+  transition: all 0.18s ease !important;
+}
+
+#ticketingVesselFilterPills button.active,
+#ticketingVesselFilterPills button[style*="#7c3aed"],
+#ticketingVesselFilterPills button[style*="124, 58, 237"] {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-blue) !important;
+  box-shadow: 0 8px 18px -8px rgba(0, 112, 243, 0.5) !important;
+}
+
+#overviewVesselFilterSelect,
+#chartVesselFilterSelect,
+#chartPeriodFilterSelect,
+#trendPeriodFilterSelect,
+#viewCompanyDashboard .ticky-dropdown-btn {
+  border-radius: 999px !important;
+  background: #f8fafc !important;
+  border: 1px solid rgba(12, 15, 20, 0.12) !important;
+  color: var(--dt-ink) !important;
+  font-weight: 500 !important;
+  font-size: 0.75rem !important;
+  padding: 0.36rem 0.85rem !important;
+}
+
+#chartVesselFilterSelect {
+  max-width: 285px !important;
+}
+
+/* Keep Chart Header Clean on 1 Row */
+#viewCompanyDashboard .ticky-chart-card .ticky-card-header {
+  gap: 0.75rem !important;
+  align-items: center !important;
+}
+
+/* Lihat Semua Button (Detaild Charcoal-to-Blue Pill) */
+#viewCompanyDashboard .ticky-btn-view-all {
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: 0.74rem !important;
+  padding: 0.34rem 0.85rem !important;
+  transition: all 0.18s ease !important;
+}
+
+#viewCompanyDashboard .ticky-btn-view-all:hover {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+}
+
+/* Detaild Cobalt Sales Chart SVG + Charcoal Tooltip Pill */
+#viewCompanyDashboard .ticky-svg-chart #userStatsHatch line {
+  stroke: #dbeafe !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart path[stroke="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart path[stroke*="#7c3aed"] {
+  stroke: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart line[stroke="#c4b5fd"] {
+  stroke: #93c5fd !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart circle[stroke="#7c3aed"] {
+  stroke: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart rect[fill="#f5f3ff"],
+#viewCompanyDashboard .ticky-svg-chart rect[fill*="#f5f3ff"] {
+  fill: #eef5ff !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart rect[fill="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart rect[fill*="#7c3aed"] {
+  fill: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard .ticky-svg-chart text[fill="#7c3aed"],
+#viewCompanyDashboard .ticky-svg-chart text[fill*="#7c3aed"] {
+  fill: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard #ticketingCompBadge,
+#viewCompanyDashboard .tag-badge[style*="#7c3aed"],
+#viewCompanyDashboard .tag-badge[style*="124, 58, 237"] {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard .ticky-chart-tooltip {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 32px -12px rgba(12, 15, 20, 0.45) !important;
+}
+
+#viewCompanyDashboard .ticky-tooltip-val {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard .ticky-tooltip-sub {
+  color: rgba(226, 232, 240, 0.78) !important;
+}
+
+/* Unified Mint-to-Ice-Blue Tab Header Strip across ALL Company Dashboard Tabs */
+#viewCompanyDashboard .dash-block-panel > .block-header {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 48%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 1.15rem 1.35rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#viewCompanyDashboard .dash-block-panel > .block-header h4 {
+  color: var(--dt-ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+}
+
+#viewCompanyDashboard .dash-block-panel > .block-header .text-dim {
+  color: #465060 !important;
+}
+
+/* Complete Legacy Palette Sweep -> Detaild Mint / Ice / Vivid Cobalt / Charcoal */
+#viewCompanyDashboard .step-num-badge[style*="#0284c7"],
+#viewCompanyDashboard .step-num-badge[style*="#16a34a"] {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+}
+
+#btnTixCalToday {
+  background: var(--dt-charcoal) !important;
+  border: 1px solid var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+#tixTripFareLabel,
+#viewCompanyDashboard [style*="color: #ea580c"],
+#viewCompanyDashboard [style*="color: #0284c7"],
+#viewCompanyDashboard [style*="color:#0284c7"],
+#viewCompanyDashboard [style*="color: #0369a1"],
+#viewCompanyDashboard [style*="color: #7c3aed"],
+#viewCompanyDashboard [style*="color:#7c3aed"],
+#viewCompanyDashboard [style*="color: #6d28d9"],
+#viewCompanyDashboard [style*="color: #4f46e5"],
+#viewCompanyDashboard [style*="color: #6366f1"],
+#viewCompanyDashboard [style*="color: #8b5cf6"],
+#viewCompanyDashboard [style*="color: #0d9488"] {
+  color: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard [style*="background: #f5f3ff"],
+#viewCompanyDashboard [style*="background: #ede9fe"],
+#viewCompanyDashboard [style*="background: #f0f9ff"],
+#viewCompanyDashboard [style*="background: #e0f2fe"],
+#viewCompanyDashboard [style*="background: #fef3c7"],
+#viewCompanyDashboard [style*="background: #fffbeb"],
+#viewCompanyDashboard [style*="background: #f0fdf4"],
+#viewCompanyDashboard [style*="background: #ecfdf5"] {
+  background: var(--dt-blue-tint) !important;
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard [style*="border-color: #7c3aed"],
+#viewCompanyDashboard [style*="border-color: #c4b5fd"],
+#viewCompanyDashboard [style*="border-color: #0284c7"],
+#viewCompanyDashboard [style*="border-color: #bae6fd"] {
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard button[style*="#7c3aed"],
+#viewCompanyDashboard button[style*="#6d28d9"],
+#viewCompanyDashboard button[style*="#8b5cf6"],
+#viewCompanyDashboard button[style*="#4f46e5"],
+#viewCompanyDashboard button[style*="#0284c7"],
+#viewCompanyDashboard button[style*="#0369a1"],
+#viewCompanyDashboard button[style*="#0d9488"],
+#viewCompanyDashboard button[style*="#16a34a"],
+#viewCompanyDashboard button[style*="#15803d"],
+#viewCompanyDashboard .btn-primary-action,
+#viewCompanyDashboard .btn-submit-action,
+#viewCompanyDashboard .btn-primary-block {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-blue) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 6px 18px -6px rgba(0, 112, 243, 0.42) !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#viewCompanyDashboard button[style*="#7c3aed"]:hover,
+#viewCompanyDashboard button[style*="#6d28d9"]:hover,
+#viewCompanyDashboard button[style*="#8b5cf6"]:hover,
+#viewCompanyDashboard button[style*="#4f46e5"]:hover,
+#viewCompanyDashboard button[style*="#0284c7"]:hover,
+#viewCompanyDashboard button[style*="#0369a1"]:hover,
+#viewCompanyDashboard button[style*="#0d9488"]:hover,
+#viewCompanyDashboard button[style*="#16a34a"]:hover,
+#viewCompanyDashboard button[style*="#15803d"]:hover,
+#viewCompanyDashboard .btn-primary-action:hover,
+#viewCompanyDashboard .btn-submit-action:hover,
+#viewCompanyDashboard .btn-primary-block:hover {
+  background: var(--dt-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+#viewCompanyDashboard button[style*="#f59e0b"] {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard h2,
+#viewCompanyDashboard h3,
+#viewCompanyDashboard h4 {
+  letter-spacing: -0.025em;
+  color: var(--dt-ink);
+  font-weight: 600;
+}
+
+#viewCompanyDashboard .dash-table thead th {
+  background: var(--dt-surface) !important;
+  color: var(--dt-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--dt-border) !important;
+}
+
+#viewCompanyDashboard .dash-table tbody tr:hover td {
+  background: rgba(0, 112, 243, 0.035) !important;
+}
+
+/* SS3: Compact Charcoal Black Pills for Passenger Entry */
+#viewCompanyDashboard #tixPaxCountBadge,
+#viewCompanyDashboard #btnTixScanPassportMobile,
+#viewCompanyDashboard #btnTixAddPassengerRow,
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats,
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  border-radius: 999px !important;
+  height: 28px !important;
+  padding: 0 0.72rem !important;
+  font-size: 0.71rem !important;
+  font-weight: 500 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3rem !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+#viewCompanyDashboard #tixPaxCountBadge,
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  display: inline-flex !important;
+}
+
+#viewCompanyDashboard #tixPaxCountBadge {
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  font-weight: 600 !important;
+}
+
+#viewCompanyDashboard #btnTixScanPassportMobile,
+#viewCompanyDashboard #btnTixAddPassengerRow,
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dt-charcoal) !important;
+}
+
+#viewCompanyDashboard #btnTixScanPassportMobile:hover,
+#viewCompanyDashboard #btnTixAddPassengerRow:hover,
+#viewCompanyDashboard #btnTixSaveDraftSeats:hover,
+#viewCompanyDashboard #btnTixRestoreDraftSeats:hover {
+  background: var(--dt-blue) !important;
+  border-color: var(--dt-blue) !important;
+  transform: translateY(-1px);
+}
+
+#viewCompanyDashboard #btnTixClearSelectedSeats {
+  background: #ffffff !important;
+  color: var(--dt-muted) !important;
+  border: 1px solid rgba(12, 15, 20, 0.14) !important;
+}
+
+#viewCompanyDashboard #btnTixClearSelectedSeats:hover {
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  background: #fef2f2 !important;
+  transform: translateY(-1px);
+}
+
+/* SS4: Gate Scanner QR Bar & Buttons (Ice-Mint Status Bar + Pill Buttons) */
+#viewCompanyDashboard .scanner-offline-bar {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 52%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 0.8rem 1.1rem !important;
+}
+
+#viewCompanyDashboard #btnToggleOfflineMode {
+  border-radius: 999px !important;
+  padding: 0.4rem 0.9rem !important;
+  background: #ffffff !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.14) !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard #btnSyncOfflineScans {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 100%) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(0, 112, 243, 0.18) !important;
+  border-radius: 999px !important;
+  padding: 0.4rem 0.95rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+#viewCompanyDashboard #btnSyncOfflineScans:hover {
+  background: linear-gradient(122deg, #b8efe8 0%, #cfe8fc 100%) !important;
+  transform: translateY(-1px);
+}
+
+#viewCompanyDashboard #btnScanCode {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.65rem 1.5rem !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px -8px rgba(0, 112, 243, 0.48) !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#viewCompanyDashboard #btnScanCode:hover {
+  background: var(--dt-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* SS5: Manifest Action Pills (Combining All 3 Default Detaild Palettes) */
+#viewCompanyDashboard #btnExportManifestCsv,
+#viewCompanyDashboard #btnOpenOfficialManifestPrint,
+#viewCompanyDashboard #btnOpenBulkTransferModal,
+#viewCompanyDashboard #btnDirectPrintSelectedTickets {
+  border-radius: 999px !important;
+  padding: 0.44rem 0.98rem !important;
+  font-size: 0.74rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+
+/* 1. Ice-Mint Pill */
+#viewCompanyDashboard #btnExportManifestCsv {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 100%) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(0, 112, 243, 0.18) !important;
+}
+
+#viewCompanyDashboard #btnExportManifestCsv:hover {
+  background: linear-gradient(122deg, #b8efe8 0%, #cfe8fc 100%) !important;
+  transform: translateY(-1px);
+}
+
+/* 2. Charcoal Black Pill */
+#viewCompanyDashboard #btnOpenOfficialManifestPrint {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dt-charcoal) !important;
+}
+
+#viewCompanyDashboard #btnOpenOfficialManifestPrint:hover {
+  background: #232833 !important;
+  transform: translateY(-1px);
+}
+
+/* 3. Vivid Cobalt Blue Pill */
+#viewCompanyDashboard #btnOpenBulkTransferModal {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dt-blue) !important;
+  box-shadow: 0 8px 18px -8px rgba(0, 112, 243, 0.45) !important;
+}
+
+#viewCompanyDashboard #btnOpenBulkTransferModal:hover {
+  background: var(--dt-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* 4. Crisp White + Cobalt Accent Pill */
+#viewCompanyDashboard #btnDirectPrintSelectedTickets {
+  background: #ffffff !important;
+  color: var(--dt-blue) !important;
+  border: 1px solid rgba(0, 112, 243, 0.32) !important;
+}
+
+#viewCompanyDashboard #btnDirectPrintSelectedTickets:hover {
+  background: var(--dt-blue-tint) !important;
+  border-color: var(--dt-blue) !important;
+  transform: translateY(-1px);
+}
+
+/* Unified Ice-Mint Header + Default MYR->IDR Rate Card in Cek Kurs Valas Online */
+#paneCurrencyExchange .dash-block-panel > div:first-child {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 52%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.14) !important;
+  border-bottom: 1px dashed rgba(0, 112, 243, 0.2) !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding: 1.2rem 1.45rem 1rem !important;
+  margin-bottom: 0 !important;
+}
+
+#paneCurrencyExchange .dash-block-panel > div:nth-child(2) {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 52%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.14) !important;
+  border-top: none !important;
+  border-radius: 0 0 16px 16px !important;
+  padding: 1rem 1.45rem 1.25rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 1.4rem !important;
+  box-shadow: none !important;
+}
+
+#paneCurrencyExchange .dash-block-panel > div:nth-child(2) span[style*="#dcfce7"] {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  border-radius: 999px !important;
+  padding: 0.24rem 0.72rem !important;
+}
+
+#paneCurrencyExchange #heroMyrToIdrDisplay {
+  color: var(--dt-ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+#paneCurrencyExchange #heroInverseDisplay {
+  color: var(--dt-blue) !important;
+  font-weight: 500 !important;
+}
+
+/* Settings Tab (#paneSettings) — Unified Detaild Palette & Pill Buttons */
+#paneSettings .settings-sub-tab {
+  border-radius: 999px !important;
+  padding: 0.5rem 1.15rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  background: #ffffff !important;
+  color: var(--dt-muted) !important;
+  border: 1px solid rgba(12, 15, 20, 0.12) !important;
+  box-shadow: none !important;
+  transition: all 0.18s ease !important;
+}
+
+#paneSettings .settings-sub-tab:hover {
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+}
+
+#paneSettings .settings-sub-tab.active {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+  box-shadow: 0 6px 16px -6px rgba(12, 15, 20, 0.32) !important;
+}
+
+#paneSettings .block-header {
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 52%, #edf5fe 100%) !important;
+  border: 1px solid rgba(0, 112, 243, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 1.15rem 1.35rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#paneSettings .block-header .tag-badge {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  border-radius: 999px !important;
+}
+
+#paneSettings .settings-card-box {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 15, 20, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--dt-shadow-card) !important;
+}
+
+#paneSettings .settings-ic {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border: 1px solid #d5e6fe !important;
+  border-radius: 12px !important;
+}
+
+#paneSettings div:has(> #settingCompanyPhotoPreview) {
+  border-color: var(--dt-blue) !important;
+  box-shadow: 0 8px 22px -8px rgba(0, 112, 243, 0.35) !important;
+}
+
+#paneSettings #btnRemoveCompanyPhoto,
+#paneSettings .btn-cancel {
+  border-radius: 999px !important;
+  padding: 0.45rem 1rem !important;
+  background: #ffffff !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.14) !important;
+  font-weight: 500 !important;
+}
+
+#paneSettings #btnRemoveCompanyPhoto:hover,
+#paneSettings .btn-cancel:hover {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+}
+
+#paneSettings .btn-quick-avatar {
+  border-radius: 999px !important;
+  padding: 0.28rem 0.78rem !important;
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
+  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  font-weight: 500 !important;
+  transition: all 0.16s ease !important;
+}
+
+#paneSettings .btn-quick-avatar:hover {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+  border-color: #d5e6fe !important;
+}
+
+#viewCompanyDashboard .form-input {
+  border-radius: 12px !important;
+  border-color: rgba(12, 15, 20, 0.14) !important;
+}
+
+#viewCompanyDashboard .form-input:focus {
+  border-color: var(--dt-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.14) !important;
+}
+
+/* ============================================================================
+   4. DEVELOPER MODE (#viewDevAdminDashboard) — DETAILD CHARCOAL & COBALT SHOWCASE
+   ============================================================================ */
+#viewDevAdminDashboard {
+  background: var(--dt-dark-showcase) !important;
+  color: #f8fafc !important;
+  padding: 1.75rem 2rem 4rem 2rem !important;
+}
+
+#viewDevAdminDashboard > div {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+/* Top Hero Banner (Detaild Cobalt-to-Charcoal Split Band) */
+#viewDevAdminDashboard > div > div:first-child {
+  position: relative;
+  overflow: hidden;
+  background: var(--dt-band-grad) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  padding: 1.85rem 2rem 1.5rem !important;
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.65) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#viewDevAdminDashboard h2 {
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard > div > div:first-child p {
+  color: rgba(226, 232, 240, 0.82) !important;
+  font-size: 0.85rem !important;
+}
+
+/* Symmetrical Compact Toolbar Pill Rail */
+#viewDevAdminDashboard > div > div:first-child > div:last-child {
+  background: rgba(12, 15, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 0.45rem 0.65rem;
+  gap: 0.35rem !important;
+  margin-top: 0.35rem;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  align-items: center !important;
+}
+
+#devAdminActiveIdentityBadge,
+#btnOpenDevCredsModal,
+#btnRefreshDevAdmin,
+#btnOpenDevBackupModal,
+#btnClearAllDevDatabase,
+#btnLogoutDevAdmin {
+  border-radius: 999px !important;
+  height: 30px !important;
+  padding: 0 0.72rem !important;
+  font-size: 0.72rem !important;
+  gap: 0.28rem !important;
+  font-weight: 500 !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#devAdminActiveIdentityBadge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+#devAdminActiveIdentityBadge strong {
+  color: #93c5fd !important;
+  font-weight: 600 !important;
+}
+
+#btnOpenDevCredsModal {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+#btnRefreshDevAdmin {
+  background: rgba(12, 15, 20, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}
+
+#btnLogoutDevAdmin {
+  background: #ffffff !important;
+  color: #dc2626 !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+/* KPI Cards (Detaild Dark Charcoal Card Cap Style) */
+#viewDevAdminDashboard > div > div:nth-child(2) {
+  gap: 1.15rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(2) > div {
+  background: rgba(18, 21, 26, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 1.35rem 1.5rem !important;
+  box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(2) > div:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 112, 243, 0.55) !important;
+}
+
+#devKpiTotalCompanies,
+#devKpiPendingCount,
+#devKpiTotalVessels,
+#devKpiTotalRevenue {
+  font-size: 1.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  margin: 0.4rem 0 0.3rem !important;
+}
+
+/* Main Dev Section Panels */
+#viewDevAdminDashboard > div > div:nth-child(n+3) {
+  background: rgba(18, 21, 26, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 22px !important;
+  padding: 1.65rem 1.85rem !important;
+  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.7) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#viewDevAdminDashboard h3 {
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard > div > div:nth-child(4) > div:last-child {
+  background: rgba(12, 15, 20, 0.72) !important;
+  border: 1px solid rgba(0, 112, 243, 0.28) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem !important;
+}
+
+#btnDevOpenAddCompany,
+#btnDevOpenAddMasterRoute {
+  background: var(--dt-blue) !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.52rem 1.2rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 112, 243, 0.55) !important;
+}
+
+#btnDevOpenAddCompany:hover,
+#btnDevOpenAddMasterRoute:hover {
+  background: var(--dt-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+#viewDevAdminDashboard > div > div:nth-child(5) > div:first-child > div:last-child {
+  background: rgba(12, 15, 20, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 0.85rem 1.05rem !important;
+}
+
+#viewDevAdminDashboard .form-input {
+  background: #1a1f29 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  color: #f8fafc !important;
+}
+
+#viewDevAdminDashboard .form-input:focus {
+  border-color: var(--dt-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.25) !important;
+  outline: none !important;
+}
+
+#viewDevAdminDashboard .table-responsive {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  background: rgba(12, 15, 20, 0.6);
+}
+
+#viewDevAdminDashboard .dev-dark-table thead th {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(226, 232, 240, 0.65) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 0.85rem 1rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+#viewDevAdminDashboard .dev-dark-table tbody td {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  padding: 0.88rem 1rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+#viewDevAdminDashboard .dev-dark-table tbody tr:hover td {
+  background: rgba(0, 112, 243, 0.12) !important;
+  color: #ffffff !important;
+}
+
+#viewDevAdminDashboard button {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 768px) {
+  #viewDevAdminDashboard { padding: 1rem 0.85rem 2.5rem !important; }
+  #viewDevAdminDashboard > div > div:first-child { padding: 1.25rem 1.1rem !important; border-radius: 20px !important; }
+  #viewDevAdminDashboard > div > div:nth-child(n+3) { padding: 1.2rem 1.05rem !important; border-radius: 18px !important; }
+}
+
+/* ============================================================================
+   5. MODALS & AUTH MODAL (DETAILD CRISP WHITE + CHARCOAL HEADER STYLE)
+   ============================================================================ */
+.modal-window {
+  border-radius: 24px !important;
+}
+
+.modal-window .btn-cancel,
+.modal-window .btn-submit-action {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+.modal-window[style*="#0f172a"] {
+  background: #12151a !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.82) !important;
+}
+
+#modalCompanyAuth .modal-window {
+  border-radius: 24px !important;
+  box-shadow: 0 28px 65px -18px rgba(12, 15, 20, 0.35) !important;
+}
+
+#modalCompanyAuth #btnLoginSubmit,
+#modalCompanyAuth #btnRegisterSubmit {
+  background: var(--dt-blue) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 10px 24px -8px rgba(0, 112, 243, 0.5) !important;
+}
+
+#modalCompanyAuth .auth-tab-btn.active {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+#modalCompanyAuth .auth-tab-btn {
+  border-radius: 999px !important;
+}
+
+#modalCompanyAuth .modal-auth-icon,
+#modalCompanyAuth div[style*="#f5f3ff"],
+#modalCompanyAuth div[style*="#ede9fe"] {
+  background: var(--dt-blue-tint) !important;
+  color: var(--dt-blue) !important;
+}
+
+#modalCompanyAuth input[type="checkbox"] {
+  accent-color: var(--dt-blue) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

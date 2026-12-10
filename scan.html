@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#04153f">
+  <meta name="theme-color" content="#0c0f14">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>TickyTECH Passport Scanner | Pemindai Paspor Mobile</title>
@@ -26,8 +26,8 @@
     @font-face { font-family: 'Poppins'; src: url('/assets/fonts/poppins-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
     .skip-link { position: fixed; top: 8px; left: -9999px; z-index: 9999; background: #ffffff; color: #05070d; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 500; font-size: 0.8rem; text-decoration: none; }
     .skip-link:focus { left: 12px; outline: 2px solid #8ccbff; }
-    .nav-back-home { display: inline-flex; align-items: center; gap: 0.3rem; color: #ffffff; text-decoration: none; font-size: 0.74rem; font-weight: 500; white-space: nowrap; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); padding: 0.34rem 0.75rem; border-radius: 999px; transition: background 0.2s ease, transform 0.2s ease; }
-    .nav-back-home:hover, .nav-back-home:focus-visible { background: #ffffff; color: #0b6bea; transform: translateX(-2px); outline: none; }
+    .nav-back-home { display: inline-flex; align-items: center; gap: 0.3rem; color: #ffffff; text-decoration: none; font-size: 0.74rem; font-weight: 500; white-space: nowrap; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); padding: 0.34rem 0.78rem; border-radius: 999px; transition: background 0.2s ease, transform 0.2s ease; }
+    .nav-back-home:hover, .nav-back-home:focus-visible { background: #ffffff; color: #12151a; transform: translateX(-2px); outline: none; }
     @media (prefers-reduced-motion: no-preference) {
       @view-transition { navigation: auto; }
     }
@@ -46,10 +46,10 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      background-color: #05070d;
-      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: #f5f8fc;
+      background-color: #0c0f14;
+      background-image: radial-gradient(circle at 82% 88%, #0066ff 0%, #083380 42%, #0c0f14 82%);
+      background-attachment: fixed;
+      color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -57,17 +57,17 @@
       user-select: none;
     }
     header {
-      background: linear-gradient(135deg, #04153f 0%, #0a3fb0 55%, #0b6bea 100%);
+      background: linear-gradient(112deg, #0066ff 0%, #0a42a8 38%, #101929 72%, #0c0f14 100%);
       backdrop-filter: blur(14px);
       padding: 0.8rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 10px 30px -12px rgba(4, 21, 63, 0.7);
+      box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.65);
     }
     .logo-box {
       display: flex;
@@ -112,7 +112,7 @@
     }
     .session-pill:hover, .session-pill:focus-visible {
       background: #ffffff;
-      color: #0b6bea;
+      color: #12151a;
       border-color: #ffffff;
       transform: translateY(-1px);
       outline: none;
@@ -139,22 +139,22 @@
       text-align: center;
     }
     .pin-card {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
+      background: #12151a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
       padding: 1.5rem;
       width: 100%;
       max-width: 360px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
     }
     .pin-input {
       width: 100%;
-      background: #1e293b;
-      border: 2px solid #334155;
-      border-radius: 10px;
+      background: #0c0f14;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
       color: #ffffff;
       font-size: 1.75rem;
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
       letter-spacing: 8px;
       padding: 0.75rem 0.5rem;
@@ -163,18 +163,18 @@
     }
     .pin-input:focus {
       outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      border-color: #0070f3;
+      box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.25);
     }
     .btn-connect {
       width: 100%;
-      background: linear-gradient(135deg, #0284c7, #0369a1);
+      background: #0070f3;
       border: none;
       color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.92rem;
       padding: 0.85rem;
-      border-radius: 10px;
+      border-radius: 999px;
       cursor: pointer;
     }
 
@@ -294,16 +294,16 @@
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
     }
     .tool-btn:hover, .tool-btn:focus-visible {
-      background: #0b6bea !important;
-      border-color: #8ccbff !important;
+      background: #0070f3 !important;
+      border-color: #93c5fd !important;
       transform: translateY(-2px);
       outline: none;
     }
 
     /* Bottom Control Deck */
     .controls-deck {
-      background: rgba(5, 7, 13, 0.92);
-      border-top: 1px solid rgba(225, 232, 243, 0.1);
+      background: rgba(12, 15, 20, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       padding: 1rem;
       display: flex;
       flex-direction: column;
@@ -320,7 +320,7 @@
       margin: 0 auto;
     }
     .btn-shutter {
-      background: #0b6bea;
+      background: #0070f3;
       border: 4px solid rgba(255, 255, 255, 0.25);
       width: 72px;
       height: 72px;
@@ -332,16 +332,16 @@
       color: #fff;
       font-size: 1.6rem;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(11, 107, 234, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 112, 243, 0.45);
       transition: transform 0.1s;
     }
     .btn-shutter:active {
       transform: scale(0.92);
     }
     .btn-secondary {
-      background: rgba(17, 26, 48, 0.85);
-      border: 1px solid rgba(225, 232, 243, 0.18);
-      color: #f5f8fc;
+      background: #12151a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
       padding: 0.62rem 1.05rem;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -353,8 +353,8 @@
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
     }
     .btn-secondary:hover, .btn-secondary:focus-visible {
-      background: #0b6bea;
-      border-color: #8ccbff;
+      background: #0070f3;
+      border-color: #93c5fd;
       color: #ffffff;
       transform: translateY(-2px);
       outline: none;
@@ -363,12 +363,12 @@
     /* Result Preview Modal / Card */
     #resultCard {
       display: none;
-      background: rgba(11, 16, 30, 0.92);
-      border: 1px solid rgba(77, 155, 255, 0.38);
+      background: #12151a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 22px;
       padding: 1.15rem;
       margin-top: 0.5rem;
-      box-shadow: 0 20px 45px -18px rgba(4, 21, 63, 0.65);
+      box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.72);
       animation: slideUp 0.25s ease-out;
     }
     @keyframes slideUp {
@@ -435,7 +435,7 @@
     }
     .btn-copy-all {
       width: 100%;
-      background: #0b6bea;
+      background: #0070f3;
       border: none;
       color: #ffffff;
       font-size: 0.8rem;
@@ -447,7 +447,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      box-shadow: 0 8px 22px -6px rgba(11, 107, 234, 0.5);
+      box-shadow: 0 8px 22px -6px rgba(0, 112, 243, 0.5);
     }
     .btn-copy-compact {
       width: 100%;
@@ -468,7 +468,7 @@
       width: 100%;
       background: #ffffff;
       border: none;
-      color: #0b6bea;
+      color: #12151a;
       font-size: 0.88rem;
       font-weight: 600;
       padding: 0.78rem;
@@ -478,19 +478,19 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
     }
     .toast-msg {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0284c7;
+      background: #0070f3;
       color: #ffffff;
       padding: 0.65rem 1.25rem;
-      border-radius: 30px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 600;
       box-shadow: 0 10px 25px rgba(0,0,0,0.5);
       display: none;
       z-index: 100;
