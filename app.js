@@ -1605,7 +1605,7 @@ Terima kasih telah berlayar bersama armada resmi kami!`;
     document.getElementById('formCompanyRegister').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('regCompName').value.trim();
-      const defaultCategory = 'Kapal Penumpang Internasional (Nunukan - Tawau)';
+      const defaultCategory = document.getElementById('regCompCategory')?.value || 'Kapal Penumpang Internasional (Nunukan - Tawau)';
       const email = document.getElementById('regCompEmail').value.trim();
       const password = document.getElementById('regCompPassword').value;
       const phone = document.getElementById('regCompPhone').value.trim();

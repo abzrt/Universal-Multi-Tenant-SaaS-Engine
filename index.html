@@ -529,6 +529,15 @@
               <input type="text" id="regCompName" class="form-input" placeholder="Contoh: PT Samudera Maju Bahari" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.85rem;" required>
             </div>
 
+            <div class="input-block" style="margin-bottom: 0.85rem;">
+              <label style="font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem; display: block;">Rute Perjalanan Armada *</label>
+              <select id="regCompCategory" class="form-input" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: #ffffff;" required>
+                <option value="Kapal Penumpang Internasional (Nunukan - Tawau)">🌏 Internasional: Nunukan ➔ Tawau</option>
+                <option value="Kapal Penumpang Domestik (Nunukan - Parepare)">🇮🇩 Domestik: Nunukan ➔ Parepare</option>
+                <option value="Keduanya (Internasional & Domestik)">🌐 Keduanya: Internasional &amp; Domestik</option>
+              </select>
+            </div>
+
 
 
             <div class="form-row-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem;">
@@ -6229,7 +6238,7 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="data-store.js?v=3.2"></script>
-  <script defer src="app.js?v=6.5"></script>
+  <script defer src="app.js?v=6.6"></script>
   <script defer src="markage-globe.js?v=2.0"></script>
 </body>
 </html>
