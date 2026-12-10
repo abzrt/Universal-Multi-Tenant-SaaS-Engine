@@ -1,7 +1,36 @@
 /* ============================================================================
    TICKYTECH — MARKAGE360 INSPIRED EDITORIAL-TECH DESIGN SYSTEM LAYER
-   Additive CSS layer only: preserves all existing DOM IDs, JS hooks & logic.
+   Self-hosted Latin-subset Poppins woff2 (32 KB total) + AA contrast + 60fps.
    ============================================================================ */
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/fonts/poppins-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --m360-blue: #0b6bea;
@@ -11,23 +40,23 @@
   --m360-midnight: #04153f;
   --m360-ink: #05070d;
   --m360-body: #112031;
-  --m360-slate: #6e7280;
+  --m360-slate: #4b5563;
   --m360-paper: #f4f6fa;
   --m360-white: #ffffff;
   --m360-border-light: rgba(5, 7, 13, 0.08);
   --m360-border-dark: rgba(225, 232, 243, 0.12);
-  --m360-shadow-card: 0 1px 2px rgba(4, 21, 63, 0.04), 0 16px 38px -18px rgba(4, 21, 63, 0.18);
-  --m360-shadow-hover: 0 4px 10px rgba(4, 21, 63, 0.06), 0 24px 48px -18px rgba(4, 21, 63, 0.26);
+  --m360-shadow-card: 0 1px 2px rgba(4, 21, 63, 0.04), 0 12px 28px -16px rgba(4, 21, 63, 0.16);
+  --m360-shadow-hover: 0 4px 10px rgba(4, 21, 63, 0.06), 0 20px 38px -16px rgba(4, 21, 63, 0.24);
   --m360-hero-gradient: linear-gradient(155deg, #04153f 0%, #0a3fb0 42%, #0b6bea 72%, #59a9ff 100%);
 
-  /* Override base tokens seamlessly */
+  /* Override base tokens seamlessly (WCAG AA compliant contrast) */
   --primary-blue: #0b6bea;
   --primary-blue-hover: #0858c6;
   --primary-cyan: #0b6bea;
   --accent-purple: #0b6bea;
   --text-main: #05070d;
-  --text-dim: #6e7280;
-  --text-muted: #6e7280;
+  --text-dim: #4b5563;
+  --text-muted: #4b5563;
   --bg-body: #ffffff;
   --bg-card: #ffffff;
   --bg-card-subtle: #f4f6fa;
@@ -38,9 +67,41 @@
   --radius-lg: 22px;
 }
 
+/* Skip to main content link (Accessibility first stop) */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: -9999px;
+  z-index: 9999;
+  background: var(--m360-midnight);
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(4, 21, 63, 0.35);
+}
+.skip-link:focus {
+  left: 14px;
+  outline: 2px solid var(--m360-sky);
+  outline-offset: 2px;
+}
+
+/* Smooth cross-document page transitions (disabled under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Global Typography & Canvas */
 html {
   scroll-behavior: smooth;
+}
+
+#m360Hero, #m360Routes, #m360Forecast, #m360Platform {
+  scroll-margin-top: 140px;
 }
 
 body {
@@ -59,11 +120,9 @@ h1, h2, h3, h4, h5, button, input, select, textarea {
    1. FLOATING EDITORIAL NAVBAR (MARKAGE360 STYLE)
    ============================================================================ */
 .global-navbar {
-  background: rgba(255, 255, 255, 0.78) !important;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(5, 7, 13, 0.06) !important;
-  box-shadow: 0 4px 24px -12px rgba(4, 21, 63, 0.08) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.07) !important;
+  box-shadow: 0 4px 18px -12px rgba(4, 21, 63, 0.08) !important;
   padding: 0.72rem 0 !important;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
@@ -97,22 +156,54 @@ h1, h2, h3, h4, h5, button, input, select, textarea {
   text-decoration: none;
   font-size: 0.82rem;
   font-weight: 500;
-  color: #424245;
-  padding: 0.36rem 0.9rem;
+  color: #374151;
+  padding: 0.4rem 0.92rem;
   border-radius: 999px;
-  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.m360-nav-pill a:hover,
+.m360-nav-pill a:hover {
+  background: #ffffff;
+  color: var(--m360-blue);
+  border-color: rgba(11, 107, 234, 0.22);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(4, 21, 63, 0.14);
+}
+
 .m360-nav-pill a.active {
   background: #ffffff;
   color: var(--m360-blue);
+  border-color: rgba(11, 107, 234, 0.14);
   box-shadow: 0 2px 8px rgba(4, 21, 63, 0.08);
 }
 
+.m360-nav-pill a.active:hover {
+  background: var(--m360-blue);
+  color: #ffffff;
+  border-color: var(--m360-blue);
+  transform: translateY(-1px);
+}
+
 @media (max-width: 900px) {
+  .global-navbar .site-container {
+    flex-wrap: wrap;
+    row-gap: 0.55rem;
+    padding: 0 1rem;
+  }
   .m360-nav-pill {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding: 0.24rem 0.35rem;
+  }
+  .m360-nav-pill a {
+    font-size: 0.76rem;
+    padding: 0.36rem 0.72rem;
+  }
+  .btn-login-tenant {
+    padding: 0.48rem 0.9rem !important;
+    font-size: 0.76rem !important;
   }
 }
 
@@ -294,19 +385,33 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 .m360-link-ghost {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.88rem;
-  font-weight: 400;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.48rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  padding-bottom: 2px;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.m360-link-ghost .m360-arrow {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .m360-link-ghost:hover {
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--m360-blue);
   border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.m360-link-ghost:hover .m360-arrow {
+  transform: translateX(4px);
 }
 
 .bmkg-hero-banner .bmkg-hero-actions .text-dim,
@@ -531,6 +636,18 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   font-weight: 500 !important;
 }
 
+/* High-contrast WCAG AA green badges on light surfaces (>= 5.4:1) */
+.safety-status-pill.safe,
+.safety-status-pill.safe span,
+.status-pill.paid {
+  color: #065f46 !important;
+}
+
+.weather-route-card .wave-highlight .desc,
+.weather-route-card .tag-badge[style*="#059669"] {
+  color: #047857 !important;
+}
+
 /* 3-Day Maritime Forecast Table Block */
 .bmkg-forecast-block {
   background: #ffffff !important;
@@ -560,6 +677,154 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 
 .bmkg-forecast-table tbody tr:hover td {
   background: rgba(11, 107, 234, 0.03) !important;
+}
+
+/* Mobile 390px: stack forecast header & convert 72h table into crisp cards (zero clipped columns) */
+@media (max-width: 720px) {
+  .bmkg-forecast-block {
+    padding: 1.35rem 1.1rem !important;
+  }
+  .bmkg-forecast-block > .flex-between {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.65rem !important;
+  }
+  .bmkg-forecast-block .tag-badge {
+    white-space: nowrap !important;
+  }
+  .bmkg-forecast-table thead {
+    display: none;
+  }
+  .bmkg-forecast-table,
+  .bmkg-forecast-table tbody,
+  .bmkg-forecast-table tr,
+  .bmkg-forecast-table td {
+    display: block;
+    width: 100%;
+  }
+  .bmkg-forecast-table tbody tr {
+    background: var(--m360-paper);
+    border: 1px solid rgba(5, 7, 13, 0.07);
+    border-radius: 16px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .bmkg-forecast-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.38rem 0 !important;
+    border-bottom: 1px solid rgba(5, 7, 13, 0.05) !important;
+    font-size: 0.82rem !important;
+    text-align: right;
+  }
+  .bmkg-forecast-table tbody td:last-child {
+    border-bottom: none !important;
+  }
+  .bmkg-forecast-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--m360-slate);
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* Ticketing & Operations Ecosystem Strip (bridges BMKG weather to TickyTECH platform) */
+.m360-ecosystem-section {
+  margin-bottom: 3rem;
+}
+
+.m360-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .m360-ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.m360-eco-card {
+  background: #ffffff;
+  border: 1px solid rgba(5, 7, 13, 0.06);
+  border-radius: 22px;
+  padding: 1.65rem;
+  box-shadow: var(--m360-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.m360-eco-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--m360-shadow-hover);
+}
+
+.m360-eco-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(11, 107, 234, 0.1);
+  color: var(--m360-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.m360-eco-card h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--m360-ink);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.m360-eco-card p {
+  font-size: 0.85rem;
+  color: var(--m360-slate);
+  line-height: 1.6;
+}
+
+.m360-eco-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--m360-blue);
+  text-decoration: none;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(11, 107, 234, 0.07);
+  width: fit-content;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.m360-eco-link:hover {
+  background: var(--m360-blue);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Reduced motion global safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* MarkAge360 Dark Editorial Footer */

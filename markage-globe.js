@@ -36,6 +36,9 @@
   let rotY = -1.9;
   const tiltX = 0.24;
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isVisible = true;
+  let rafId = null;
+  let lastDraw = 0;
 
   function project(x, y, z, ry) {
     const cosY = Math.cos(ry), sinY = Math.sin(ry);
@@ -48,6 +51,16 @@
   }
 
   function render(t) {
+    rafId = null;
+    if (!prefersReduced && !isVisible) return;
+
+    // Throttle to ~30fps so mobile scroll stays silky 60fps
+    if (lastDraw && (t - lastDraw) < 32) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
+    lastDraw = t || 0;
+
     ctx.clearRect(0, 0, W, H);
 
     // Subtle outer orbital halo
@@ -90,7 +103,7 @@
       ctx.fill();
     }
 
-    // Highlight active route nodes & connecting arc
+    // Highlight active route nodes
     const projectedHubs = hubs.map(h => {
       const hx = Math.cos(h.lat) * Math.cos(h.lon);
       const hy = Math.sin(h.lat);
@@ -112,11 +125,23 @@
       ctx.fill();
     });
 
-    if (!prefersReduced) {
-      rotY += 0.0045;
-      requestAnimationFrame(render);
+    if (!prefersReduced && isVisible) {
+      rotY += 0.009;
+      rafId = requestAnimationFrame(render);
     }
   }
 
-  requestAnimationFrame(render);
+  // Pause globe animation completely when scrolled out of view
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+      if (isVisible && !prefersReduced && !rafId) {
+        lastDraw = 0;
+        rafId = requestAnimationFrame(render);
+      }
+    }, { threshold: 0.05 });
+    io.observe(canvas);
+  }
+
+  rafId = requestAnimationFrame(render);
 })();

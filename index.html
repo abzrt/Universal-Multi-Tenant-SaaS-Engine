@@ -3,16 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TickyTECH | TICKETING SERVICES PLATFORM</title>
-  <meta name="description" content="Platform ticketing universal multi-tenant untuk berbagai operator perusahaan transportasi, kapal laut, ferry, dan bus dengan portal login mandiri masing-masing perusahaan.">
+  <title>TickyTECH | Platform Cuaca Maritim BMKG &amp; Ticketing Kapal</title>
+  <meta name="description" content="Pantauan cuaca maritim BMKG real-time dan platform ticketing kapal multi-operator KSOP untuk rute Nunukan - Tawau dan Nunukan - Parepare.">
+  <link rel="canonical" href="https://tickytech.my.id/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:title" content="TickyTECH | Platform Cuaca Maritim BMKG &amp; Ticketing Kapal">
+  <meta property="og:description" content="Pantauan cuaca maritim BMKG real-time dan platform ticketing kapal multi-operator KSOP untuk rute Nunukan - Tawau dan Nunukan - Parepare.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tickytech.my.id/">
+  <meta property="og:image" content="https://tickytech.my.id/assets/hero-ferry.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TickyTECH | Platform Cuaca Maritim BMKG &amp; Ticketing Kapal">
+  <meta name="twitter:description" content="Pantauan cuaca maritim BMKG real-time dan platform ticketing kapal multi-operator KSOP.">
+  <meta name="twitter:image" content="https://tickytech.my.id/assets/hero-ferry.jpg">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted Latin-subset Poppins woff2 (32 KB total) -->
+  <link rel="preload" href="/assets/fonts/poppins-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="style.css?v=3.5">
-  <link rel="stylesheet" href="markage-theme.css?v=1.7">
+  <link rel="stylesheet" href="markage-theme.css?v=2.1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TickyTECH",
+    "url": "https://tickytech.my.id/",
+    "description": "Platform ticketing kapal multi-operator, e-manifest KSOP real-time, dan pantauan cuaca maritim BMKG untuk rute Nunukan - Tawau dan Nunukan - Parepare.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "TickyTECH Maritime Platform",
+      "url": "https://tickytech.my.id/",
+      "logo": "https://tickytech.my.id/assets/ferry_logo.png"
+    }
+  }
+  </script>
   <script>
     (function() {
       try {
@@ -29,6 +55,7 @@
   </script>
 </head>
 <body>
+  <a href="#viewWeatherHome" class="skip-link">Langsung ke konten utama</a>
 
   <!-- Global Header Navigation -->
   <header class="global-navbar">
@@ -36,7 +63,7 @@
       <!-- Brand Logo (Updated with Tech Solution Uploaded Logo) -->
       <a href="#" class="brand-link" id="brandHomeLink" title="TickyTECH - Ticketing Services Platform">
         <div class="brand-logo-wrap" id="brandLogoWrap">
-          <img src="assets/ferry_logo.png?v=6.0" alt="TickyTECH Logo" class="brand-logo-img" id="brandLogoImg" width="38" height="38">
+          <img src="assets/ferry_logo.png?v=6.0" alt="TickyTECH Logo" class="brand-logo-img" id="brandLogoImg" width="38" height="38" decoding="async" fetchpriority="low">
         </div>
         <div class="brand-title-wrap">
           <span class="brand-name">TickyTECH</span>
@@ -103,7 +130,7 @@
             <div class="m360-hero-cta-row">
               <a href="#m360Routes" class="m360-link-ghost">
                 <span>Lihat Kondisi Rute</span>
-                <span>→</span>
+                <span class="m360-arrow" aria-hidden="true">→</span>
               </a>
             </div>
 
@@ -301,44 +328,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Hari Ini (Real-Time)</strong></td>
-                <td>Nunukan ➔ Tawau (Sabah)</td>
-                <td><span style="color: #38bdf8;">⛅ Cerah Berawan</span></td>
-                <td><strong style="color: #10b981;">0.25 - 0.75 m</strong> (Tenang)</td>
-                <td>8 - 14 Knot (Timur Laut)</td>
-                <td><span class="status-pill paid">AMAN</span></td>
+                <td data-label="Periode"><strong>Hari Ini (Real-Time)</strong></td>
+                <td data-label="Rute">Nunukan ➔ Tawau (Sabah)</td>
+                <td data-label="Cuaca"><span style="color: #0369a1;">⛅ Cerah Berawan</span></td>
+                <td data-label="Gelombang"><strong style="color: #047857; white-space: nowrap;">0.25 - 0.75 m</strong> (Tenang)</td>
+                <td data-label="Angin">8 - 14 Knot (Timur Laut)</td>
+                <td data-label="Status"><span class="status-pill paid">AMAN</span></td>
               </tr>
               <tr>
-                <td><strong>Hari Ini (Real-Time)</strong></td>
-                <td>Nunukan ➔ Parepare (Sulsel)</td>
-                <td><span style="color: #38bdf8;">🌤️ Berawan</span></td>
-                <td><strong style="color: #10b981;">0.75 - 1.25 m</strong> (Rendah)</td>
-                <td>10 - 16 Knot (Tenggara)</td>
-                <td><span class="status-pill paid">AMAN</span></td>
+                <td data-label="Periode"><strong>Hari Ini (Real-Time)</strong></td>
+                <td data-label="Rute">Nunukan ➔ Parepare (Sulsel)</td>
+                <td data-label="Cuaca"><span style="color: #0369a1;">🌤️ Berawan</span></td>
+                <td data-label="Gelombang"><strong style="color: #047857; white-space: nowrap;">0.75 - 1.25 m</strong> (Rendah)</td>
+                <td data-label="Angin">10 - 16 Knot (Tenggara)</td>
+                <td data-label="Status"><span class="status-pill paid">AMAN</span></td>
               </tr>
               <tr>
-                <td><strong>Besok (Pagi - Sore)</strong></td>
-                <td>Nunukan ➔ Tawau (Sabah)</td>
-                <td><span>☀️ Cerah</span></td>
-                <td><strong style="color: #10b981;">0.30 - 0.80 m</strong> (Tenang)</td>
-                <td>6 - 12 Knot (Timur)</td>
-                <td><span class="status-pill paid">AMAN</span></td>
+                <td data-label="Periode"><strong>Besok (Pagi - Sore)</strong></td>
+                <td data-label="Rute">Nunukan ➔ Tawau (Sabah)</td>
+                <td data-label="Cuaca"><span>☀️ Cerah</span></td>
+                <td data-label="Gelombang"><strong style="color: #047857; white-space: nowrap;">0.30 - 0.80 m</strong> (Tenang)</td>
+                <td data-label="Angin">6 - 12 Knot (Timur)</td>
+                <td data-label="Status"><span class="status-pill paid">AMAN</span></td>
               </tr>
               <tr>
-                <td><strong>Besok (Pagi - Malam)</strong></td>
-                <td>Nunukan ➔ Parepare (Sulsel)</td>
-                <td><span>⛅ Cerah Berawan</span></td>
-                <td><strong style="color: #10b981;">0.80 - 1.30 m</strong> (Rendah)</td>
-                <td>10 - 18 Knot (Selatan)</td>
-                <td><span class="status-pill paid">AMAN</span></td>
+                <td data-label="Periode"><strong>Besok (Pagi - Malam)</strong></td>
+                <td data-label="Rute">Nunukan ➔ Parepare (Sulsel)</td>
+                <td data-label="Cuaca"><span>⛅ Cerah Berawan</span></td>
+                <td data-label="Gelombang"><strong style="color: #047857; white-space: nowrap;">0.80 - 1.30 m</strong> (Rendah)</td>
+                <td data-label="Angin">10 - 18 Knot (Selatan)</td>
+                <td data-label="Status"><span class="status-pill paid">AMAN</span></td>
               </tr>
               <tr>
-                <td><strong>Lusa (Proyeksi 72 Jam)</strong></td>
-                <td>Nunukan ⇄ Tawau & Parepare</td>
-                <td><span>🌦️ Hujan Ringan Lokal</span></td>
-                <td><strong style="color: #f59e0b;">0.80 - 1.40 m</strong> (Rendah-Sedang)</td>
-                <td>12 - 20 Knot (Barat Daya)</td>
-                <td><span class="status-pill paid">KONDUSIF</span></td>
+                <td data-label="Periode"><strong>Lusa (Proyeksi 72 Jam)</strong></td>
+                <td data-label="Rute">Nunukan ⇄ Tawau &amp; Parepare</td>
+                <td data-label="Cuaca"><span>🌦️ Hujan Ringan Lokal</span></td>
+                <td data-label="Gelombang"><strong style="color: #b45309; white-space: nowrap;">0.80 - 1.40 m</strong> (Rendah-Sedang)</td>
+                <td data-label="Angin">12 - 20 Knot (Barat Daya)</td>
+                <td data-label="Status"><span class="status-pill paid">KONDUSIF</span></td>
               </tr>
             </tbody>
           </table>
@@ -349,10 +376,48 @@
             Sumber Data: <strong>Badan Meteorologi, Klimatologi, dan Geofisika Republik Indonesia (BMKG)</strong>
           </div>
           <div>
-            Stasiun Meteorologi Tunon Taka Nunukan & Stasiun Meteorologi Paotere Parepare • Update Terkini
+            Stasiun Meteorologi Nunukan (Tunon Taka) &amp; Stasiun Meteorologi Maritim Parepare · Update Terkini
           </div>
         </div>
       </div>
+
+      <!-- Platform Ticketing & Operational Ecosystem (connects BMKG holds to TickyTECH) -->
+      <section class="m360-ecosystem-section" id="m360Platform" aria-labelledby="m360EcoHeading">
+        <div class="m360-section-eyebrow">● EKOSISTEM OPERASIONAL TICKYTECH</div>
+        <h2 class="m360-section-heading" id="m360EcoHeading">Satu kendali untuk cuaca, tiket kapal, dan manifes KSOP.</h2>
+        <div class="m360-ecosystem-grid">
+          <div class="m360-eco-card">
+            <div>
+              <div class="m360-eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+              </div>
+              <h3>Ticketing Multi-Operator &amp; Hold Otomatis</h3>
+              <p>Saat tinggi gelombang melebihi 1.25 m atau angin di atas 15 knot, status hold keberangkatan otomatis tersinkronisasi ke jadwal loket seluruh armada terdaftar.</p>
+            </div>
+            <a href="#m360Hero" class="m360-eco-link">Uji Simulasi Hold <span>→</span></a>
+          </div>
+          <div class="m360-eco-card">
+            <div>
+              <div class="m360-eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>E-Manifest KSOP &amp; Boarding QR</h3>
+              <p>Setiap tiket yang diterbitkan otomatis membangun daftar manifes resmi Syahbandar beserta validasi gerbang QR untuk rute internasional dan domestik.</p>
+            </div>
+            <a href="#m360Forecast" class="m360-eco-link">Lihat Prakiraan 72 Jam <span>→</span></a>
+          </div>
+          <div class="m360-eco-card">
+            <div>
+              <div class="m360-eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M12 17h.01"/></svg>
+              </div>
+              <h3>Scanner Paspor Smartphone Real-Time</h3>
+              <p>Petugas loket memindai halaman biodata paspor langsung dari kamera HP untuk mengisi nama, nomor paspor, jenis kelamin, dan masa berlaku tanpa ketik ulang.</p>
+            </div>
+            <a href="/scan.html" class="m360-eco-link">Buka Scanner Paspor <span>→</span></a>
+          </div>
+        </div>
+      </section>
 
     </section>
 
@@ -513,7 +578,7 @@
       <div id="dashTenantAvatar"></div>
       <h2 id="dashTenantName">Ticky Logistics</h2>
       <p id="dashTenantMeta">Operator Utama</p>
-      <button type="button" id="dashBtnLogout" onclick="logoutTenant()"></button>
+      <button type="button" id="dashBtnLogout" aria-label="Keluar Portal" onclick="logoutTenant()"></button>
     </div>
 
     <!-- Modern Ticky Dashboard Shell (Matching Reference Photo) -->
@@ -1096,9 +1161,9 @@
             <div class="input-block" style="margin-bottom: 0;">
               <label style="font-weight: 700; color: #0f172a; font-size: 0.82rem; margin-bottom: 0.35rem; display: block;">Kelas & Tarif Tiket *</label>
               <select id="bulkClassSelect" class="form-input" style="background: #ffffff; color: #0f172a; border-color: #cbd5e1; font-weight: 600; font-size: 0.82rem;">
-                <option value="EKONOMI" data-fare="250000">Ekonomi — Rp 250.000 / Pax</option>
-                <option value="BISNIS" data-fare="350000">Bisnis — Rp 350.000 / Pax</option>
-                <option value="VIP" data-fare="500000">VIP Stateroom — Rp 500.000 / Pax</option>
+                <option value="EKONOMI" data-fare="250000">Ekonomi - Rp 250.000 / Pax</option>
+                <option value="BISNIS" data-fare="350000">Bisnis - Rp 350.000 / Pax</option>
+                <option value="VIP" data-fare="500000">VIP Stateroom - Rp 500.000 / Pax</option>
               </select>
             </div>
 
@@ -2110,11 +2175,11 @@
             <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
               <!-- Month Navigator -->
               <div class="cal-nav-group">
-                <button type="button" class="btn-cal-nav" id="btnCalPrevMonth" title="Bulan Sebelumnya">
+                <button type="button" class="btn-cal-nav" id="btnCalPrevMonth" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
                 <span class="cal-current-month-badge" id="calCurrentMonthText">Oktober 2026</span>
-                <button type="button" class="btn-cal-nav" id="btnCalNextMonth" title="Bulan Berikutnya">
+                <button type="button" class="btn-cal-nav" id="btnCalNextMonth" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
                 <button type="button" class="btn-cal-nav" id="btnCalToday">Hari Ini</button>
@@ -2382,7 +2447,7 @@
 
               <!-- Swap Button -->
               <div style="display: flex; justify-content: center; padding-bottom: 4px;">
-                <button type="button" id="btnSwapCurrencies" title="Tukar Mata Uang Asal & Tujuan" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0284c7; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;">
+                <button type="button" id="btnSwapCurrencies" title="Tukar Mata Uang Asal & Tujuan" aria-label="Tukar Mata Uang Asal dan Tujuan" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0284c7; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/>
                   </svg>
@@ -2576,7 +2641,7 @@
                   <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
                     <!-- Circular Photo Preview -->
                     <div style="position: relative; width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 3px solid #7c3aed; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.2); background: #f8fafc; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                      <img id="settingCompanyPhotoPreview" src="assets/avatar-header.svg" alt="Preview Foto Perusahaan" style="width: 100%; height: 100%; object-fit: cover;">
+                      <img id="settingCompanyPhotoPreview" src="assets/avatar-header.svg" alt="Preview Foto Perusahaan" width="96" height="96" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
 
                     <!-- Upload and Controls -->
@@ -3042,7 +3107,7 @@
               <span style="background: #ef4444; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase;">HIDDEN DEVELOPER MODE</span>
               <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px;">SUPERADMIN ENGINE</span>
             </div>
-            <h2 style="margin: 0; font-size: 1.35rem; font-weight: 800; color: #f8fafc;">Portal Admin Developer — Pusat Kendali Multi-Perusahaan</h2>
+            <h2 style="margin: 0; font-size: 1.35rem; font-weight: 800; color: #f8fafc;">Portal Admin Developer: Pusat Kendali Multi-Perusahaan</h2>
             <p style="margin: 0.2rem 0 0 0; font-size: 0.82rem; color: #94a3b8;">Manajemen perusahaan terdaftar, persetujuan (approval), pembekuan akun perusahaan, dan audit rincian transaksi harian seluruh armada.</p>
           </div>
         </div>
@@ -3176,7 +3241,7 @@
       <div style="background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 1.35rem 1.5rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem;">
           <div>
-            <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #f8fafc;">📊 Laporan & Rincian Transaksi Per Hari — Seluruh Perusahaan & Armada Kapal</h3>
+            <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #f8fafc;">📊 Laporan & Rincian Transaksi Per Hari: Seluruh Perusahaan & Armada Kapal</h3>
             <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: #94a3b8;">Pantau rekapitulasi harian dan rincian setiap transaksi tiket dari masing-masing perusahaan beserta armada kapalnya secara terperinci per hari.</p>
           </div>
 
@@ -3621,7 +3686,7 @@
             </button>
           </div>
           <div style="margin-top: 0.5rem;">
-            <a id="linkOpenScannerDirect" href="/scan.html" target="_blank" style="color: #38bdf8; font-size: 0.75rem; text-decoration: underline; font-weight: 600;">
+            <a id="linkOpenScannerDirect" href="/scan.html" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-size: 0.75rem; text-decoration: underline; font-weight: 600;">
               Buka Halaman Scanner di Tab Baru (Untuk Uji Coba) ↗
             </a>
           </div>
@@ -5258,7 +5323,7 @@
           <!-- Collapsible QR & TOTP Sync Box -->
           <div id="devAuthQrCollapseBox" style="display: none; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #334155; font-size: 0.74rem; color: #cbd5e1;">
             <div style="display: flex; gap: 0.75rem; align-items: center;">
-              <img id="devAuthQrImg" src="" alt="QR Google Authenticator" style="width: 88px; height: 88px; border-radius: 8px; background: #ffffff; padding: 4px; flex-shrink: 0;">
+              <img id="devAuthQrImg" src="assets/favicon.svg" alt="QR Google Authenticator" width="88" height="88" style="width: 88px; height: 88px; border-radius: 8px; background: #ffffff; padding: 4px; flex-shrink: 0;">
               <div style="flex: 1;">
                 <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.2rem;">Scan di Aplikasi Google Authenticator</div>
                 <div style="font-size: 0.7rem; color: #94a3b8; margin-bottom: 0.3rem;">Secret Key: <strong id="devAuthSecretText" style="color: #fbbf24; font-family: monospace;">JBSWY3DPEHPK3PXP</strong></div>
@@ -5874,7 +5939,7 @@
 
           <!-- Live Mini Preview Format Kursi -->
           <div id="devEditVesselPreviewDetails" style="font-size: 0.73rem; color: #cbd5e1; line-height: 1.45; margin-top: 0.5rem; background: #0f172a; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid #334155;">
-            Format Horizontal: <strong>3 Kursi Kiri (01 s/d 03)</strong> — <span style="color: #38bdf8; font-weight: 700;">Lorong Tengah</span> — <strong>3 Kursi Kanan (04 s/d 06)</strong>
+            Format Horizontal: <strong>3 Kursi Kiri (01 s/d 03)</strong> | <span style="color: #38bdf8; font-weight: 700;">Lorong Tengah</span> | <strong>3 Kursi Kanan (04 s/d 06)</strong>
           </div>
           <div id="devEditVesselMiniGridPreview" style="display: flex; gap: 0.35rem; justify-content: center; align-items: center; margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 8px; border: 1px solid #334155;">
           </div>
@@ -6162,9 +6227,9 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="data-store.js?v=3.2"></script>
-  <script src="app.js?v=6.5"></script>
-  <script src="markage-globe.js?v=1.0"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="data-store.js?v=3.2"></script>
+  <script defer src="app.js?v=6.5"></script>
+  <script defer src="markage-globe.js?v=2.0"></script>
 </body>
 </html>

@@ -447,9 +447,9 @@ app.get(webhookPaths, (req, res) => {
   }, 500);
 });
 
-// SPA Fallback routing
+// 404 Not Found handler for unknown routes
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 // Start Server

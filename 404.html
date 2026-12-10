@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Halaman Tidak Ditemukan | TickyTECH</title>
+  <meta name="description" content="Halaman yang Anda cari tidak tersedia di platform maritim dan ticketing TickyTECH.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/poppins-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Poppins'; src: url('/assets/fonts/poppins-300-normal.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('/assets/fonts/poppins-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('/assets/fonts/poppins-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #05070d;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(11, 107, 234, 0.34) 0%, transparent 70%),
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px;
+      color: #f5f8fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px;
+      background: #ffffff; color: #05070d; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 500; text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; z-index: 100; }
+    .card {
+      max-width: 540px;
+      background: rgba(11, 16, 30, 0.86);
+      border: 1px solid rgba(225, 232, 243, 0.14);
+      border-radius: 26px;
+      padding: 2.75rem 2.25rem;
+      box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.75);
+    }
+    .code {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8ccbff;
+      border: 1px solid rgba(140, 203, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 0.9rem;
+      color: #ffffff;
+    }
+    p {
+      font-size: 0.94rem;
+      color: rgba(225, 232, 243, 0.78);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    a.btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #0b6bea;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 999px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+    }
+    a.btn-home:hover, a.btn-home:focus-visible {
+      background: #0858c6;
+      transform: translateY(-2px);
+      outline: 2px solid #8ccbff;
+      outline-offset: 2px;
+    }
+    a.btn-scan {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 0.78rem 1.4rem;
+      border-radius: 999px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+    }
+    a.btn-scan:hover, a.btn-scan:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+      outline: 2px solid #8ccbff;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+  <main id="main-content" class="card">
+    <span class="code">HTTP 404 · JALUR TIDAK DITEMUKAN</span>
+    <h1>Rute halaman tidak tersedia.</h1>
+    <p>Alamat yang Anda tuju tidak terdaftar pada sistem informasi maritim dan ticketing TickyTECH. Kembali ke beranda untuk memantau cuaca BMKG atau membuka portal operator.</p>
+    <div class="actions">
+      <a href="/" class="btn-home">← Kembali ke Beranda</a>
+      <a href="/scan.html" class="btn-scan">Buka Scanner Paspor</a>
+    </div>
+  </main>
+</body>
+</html>

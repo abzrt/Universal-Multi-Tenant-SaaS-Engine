@@ -871,6 +871,7 @@ const App = {
     grid.innerHTML = '';
 
     const isMyr = this.bookingCurrency === 'MYR';
+    if (!Array.isArray(this.bookingClasses)) return;
     this.bookingClasses.forEach((cls, idx) => {
       const card = document.createElement('div');
       card.className = `class-pill-card active`;
