@@ -452,12 +452,16 @@ app.get('*', (req, res) => {
   res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
-// Start Server
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`=======================================================`);
-  console.log(`🚀 Universal Ticketing SaaS is LIVE!`);
-  console.log(`📡 URL: http://localhost:${PORT}`);
-  console.log(`🌐 Server listening on 0.0.0.0:${PORT}`);
-  console.log(`=======================================================`);
-});
+// Start Server (local / VPS) & export Express app for Vercel Serverless
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`=======================================================`);
+    console.log(`🚀 Universal Ticketing SaaS is LIVE!`);
+    console.log(`📡 URL: http://localhost:${PORT}`);
+    console.log(`🌐 Server listening on 0.0.0.0:${PORT}`);
+    console.log(`=======================================================`);
+  });
+}
+
+module.exports = app;
 
