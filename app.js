@@ -5574,6 +5574,7 @@ Terima kasih telah berlayar bersama armada resmi kami!`;
         const btn = document.createElement('button');
         btn.type = 'button';
         const isAct = curTixVid === id;
+        btn.className = isAct ? 'btn-tix-vessel-pill active' : 'btn-tix-vessel-pill';
         btn.style.cssText = isAct
           ? 'background: #0284c7; color: #ffffff; border: 1px solid #0284c7; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(2,132,199,0.25);'
           : 'background: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;';
@@ -8419,7 +8420,7 @@ Terima kasih telah berlayar bersama armada resmi kami!`;
       destPillsWrap.innerHTML = availableDests.map(d => {
         const isAct = d.id === this.tixConsoleState.selectedDestinationId;
         return `
-          <button type="button" class="btn-dest-pill" data-dest="${d.id}" style="padding: 0.35rem 0.75rem; font-size: 0.74rem; font-weight: 800; border-radius: 6px; cursor: pointer; border: 1.5px solid ${isAct ? '#0284c7' : '#cbd5e1'}; background: ${isAct ? '#0284c7' : '#ffffff'}; color: ${isAct ? '#ffffff' : '#334155'}; transition: all 0.15s ease;">
+          <button type="button" class="btn-dest-pill${isAct ? ' active' : ''}" data-dest="${d.id}" style="padding: 0.35rem 0.75rem; font-size: 0.74rem; font-weight: 800; border-radius: 6px; cursor: pointer; border: 1.5px solid ${isAct ? '#0284c7' : '#cbd5e1'}; background: ${isAct ? '#0284c7' : '#ffffff'}; color: ${isAct ? '#ffffff' : '#334155'}; transition: all 0.15s ease;">
             ${d.label}
           </button>
         `;
@@ -8598,7 +8599,7 @@ Terima kasih telah berlayar bersama armada resmi kami!`;
         deckPillsWrap.innerHTML = vesselDecks.map(d => {
           const isAct = d.code === this.tixConsoleState.selectedDeckCode;
           return `
-            <button type="button" class="btn-deck-pill" data-deck="${d.code}" style="background: ${isAct ? '#0284c7' : '#ffffff'}; color: ${isAct ? '#ffffff' : '#334155'}; border: 1.5px solid ${isAct ? '#0284c7' : '#cbd5e1'}; border-radius: 6px; padding: 0.2rem 0.55rem; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
+            <button type="button" class="btn-deck-pill${isAct ? ' active' : ''}" data-deck="${d.code}" style="background: ${isAct ? '#0284c7' : '#ffffff'}; color: ${isAct ? '#ffffff' : '#334155'}; border: 1.5px solid ${isAct ? '#0284c7' : '#cbd5e1'}; border-radius: 6px; padding: 0.2rem 0.55rem; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
               🚢 ${d.name} (${d.capacity})
             </button>
           `;
@@ -11777,6 +11778,7 @@ ${area.innerHTML}
         const btn = document.createElement('button');
         btn.type = 'button';
         const isActive = activeVid === id;
+        btn.className = isActive ? 'btn-overview-vessel-pill active' : 'btn-overview-vessel-pill';
         btn.style.cssText = isActive
           ? 'background: #7c3aed; color: #ffffff; border: 1px solid #7c3aed; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(124,58,237,0.25);'
           : 'background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;';

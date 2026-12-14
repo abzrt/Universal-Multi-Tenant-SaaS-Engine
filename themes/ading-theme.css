@@ -1706,6 +1706,171 @@ html.preload-dev-admin .m360-nav-pill {
   color: var(--ad-muted);
 }
 
+/* ============================================================================
+   6. GLOBAL ADJACENT PILL ALTERNATION (CORPORATE NAVY — ZERO SAME NEIGHBORS)
+   ============================================================================ */
+/* A. Landing Navbar 3 Center Links */
+.m360-nav-pill a:nth-child(1):hover,
+.m360-nav-pill a:nth-child(1).active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+}
+.m360-nav-pill a:nth-child(2):hover,
+.m360-nav-pill a:nth-child(2).active {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+}
+.m360-nav-pill a:nth-child(3):hover,
+.m360-nav-pill a:nth-child(3).active {
+  background: var(--ad-ice-deep) !important;
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+
+/* B. Landing 3 Ecosystem Cards (Horizontal Row: Navy · Crimson · Ice-Blue) */
+.m360-ecosystem-grid .m360-eco-card:nth-child(1) .m360-eco-icon,
+.m360-ecosystem-grid .m360-eco-card:nth-child(1) .m360-eco-link {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+.m360-ecosystem-grid .m360-eco-card:nth-child(2) .m360-eco-icon,
+.m360-ecosystem-grid .m360-eco-card:nth-child(2) .m360-eco-link {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-crimson) !important;
+}
+.m360-ecosystem-grid .m360-eco-card:nth-child(3) .m360-eco-icon,
+.m360-ecosystem-grid .m360-eco-card:nth-child(3) .m360-eco-link {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border-color: var(--ad-ice-deep) !important;
+}
+
+/* C. Auth Modal 2 Adjacent Tabs (Login = Deep Navy, Register = Crimson) */
+#modalCompanyAuth #tabBtnLogin.active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+}
+#modalCompanyAuth #tabBtnRegister.active {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+}
+
+/* D. Settings Sub-Tabs (Profil = Deep Navy, KSOP = Crimson) & Quick Avatar Pills */
+#paneSettings #tabBtnSettingsCompany.active {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+#paneSettings #tabBtnSettingsKsop.active {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-crimson) !important;
+}
+#paneSettings .btn-quick-avatar:nth-of-type(1) {
+  background: var(--ad-ice) !important;
+  color: var(--ad-navy) !important;
+  border-color: var(--ad-ice-deep) !important;
+}
+#paneSettings .btn-quick-avatar:nth-of-type(2) {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+#paneSettings .btn-quick-avatar:nth-of-type(3) {
+  background: var(--ad-crimson-soft) !important;
+  color: var(--ad-crimson) !important;
+  border-color: #fecaca !important;
+}
+#paneSettings .btn-quick-avatar:nth-of-type(4) {
+  background: #ffffff !important;
+  color: var(--ad-body) !important;
+  border-color: var(--ad-border) !important;
+}
+
+/* E. Vessel Filter Pills (Overview & Ticketing) — Active Pill Cycles Palette */
+#viewCompanyDashboard #overviewVesselFilterPills button.active:nth-child(3n+1),
+#viewCompanyDashboard #ticketingVesselFilterPills button.active:nth-child(3n+1) {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+#viewCompanyDashboard #overviewVesselFilterPills button.active:nth-child(3n+2),
+#viewCompanyDashboard #ticketingVesselFilterPills button.active:nth-child(3n+2) {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-crimson) !important;
+}
+#viewCompanyDashboard #overviewVesselFilterPills button.active:nth-child(3n),
+#viewCompanyDashboard #ticketingVesselFilterPills button.active:nth-child(3n) {
+  background: var(--ad-ice-deep) !important;
+  color: var(--ad-navy) !important;
+  border-color: #bfd7f6 !important;
+  font-weight: 600 !important;
+}
+
+/* F. Destination & Deck Selector Pills in Entri Penumpang */
+#viewCompanyDashboard #tixDestinationPillsContainer .btn-dest-pill,
+#viewCompanyDashboard #tixDeckSelectorPillsWrap .btn-deck-pill {
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: var(--ad-muted) !important;
+  border: 1px solid var(--ad-border) !important;
+  box-shadow: none !important;
+}
+#viewCompanyDashboard #tixDestinationPillsContainer .btn-dest-pill.active:nth-child(3n+1),
+#viewCompanyDashboard #tixDeckSelectorPillsWrap .btn-deck-pill.active:nth-child(3n+1) {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+}
+#viewCompanyDashboard #tixDestinationPillsContainer .btn-dest-pill.active:nth-child(3n+2),
+#viewCompanyDashboard #tixDeckSelectorPillsWrap .btn-deck-pill.active:nth-child(3n+2) {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-crimson) !important;
+}
+#viewCompanyDashboard #tixDestinationPillsContainer .btn-dest-pill.active:nth-child(3n),
+#viewCompanyDashboard #tixDeckSelectorPillsWrap .btn-deck-pill.active:nth-child(3n) {
+  background: var(--ad-ice-deep) !important;
+  color: var(--ad-navy) !important;
+  border-color: #bfd7f6 !important;
+}
+
+/* G. Developer Mode 6 Adjacent Toolbar Pills (Distinct Non-Repeating Sequence) */
+#devAdminActiveIdentityBadge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+#btnOpenDevCredsModal {
+  background: #1d4ed8 !important;
+  border: 1px solid #3b82f6 !important;
+  color: #ffffff !important;
+}
+#btnRefreshDevAdmin {
+  background: rgba(11, 27, 50, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+#btnOpenDevBackupModal {
+  background: var(--ad-ice) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+#btnClearAllDevDatabase {
+  background: rgba(220, 38, 38, 0.22) !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  color: #fecaca !important;
+}
+#btnLogoutDevAdmin {
+  background: #ffffff !important;
+  color: var(--ad-crimson) !important;
+  border: 1px solid #ffffff !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
