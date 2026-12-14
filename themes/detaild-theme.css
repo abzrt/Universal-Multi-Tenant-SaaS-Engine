@@ -980,8 +980,8 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 
 /* Selected (.active) Menu Pill Changes Palette Color Per Chosen Menu (Ice Mint Modern) */
 /* 1. Dashboard Loket & 7. Cek Kurs -> Charcoal Black */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(1),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(7) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabOverview"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabCurrencyExchange"] {
   background: var(--dt-charcoal) !important;
   color: #ffffff !important;
   border-color: var(--dt-charcoal) !important;
@@ -989,8 +989,8 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 /* 2. Armada Kapal & 6. Tagihan/Manifest -> Vivid Cobalt Blue */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(2),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(6) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabFleet"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabManifest"] {
   background: var(--dt-blue) !important;
   color: #ffffff !important;
   border-color: var(--dt-blue) !important;
@@ -998,8 +998,8 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 /* 3. Daftar Rute & 5. Gate Scanner -> Signature Ice-Mint */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(3),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(5) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabSchedules"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabScanner"] {
   background: linear-gradient(122deg, #b8efe8 0%, #d4ecfa 100%) !important;
   color: var(--dt-ink) !important;
   font-weight: 600 !important;
@@ -1008,7 +1008,7 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 /* 4. Entri Penumpang -> Signature Cobalt-to-Obsidian Split Gradient */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(4) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"] {
   background: linear-gradient(112deg, #0066ff 0%, #0a42a8 52%, #12151a 100%) !important;
   color: #ffffff !important;
   border-color: rgba(0, 102, 255, 0.4) !important;

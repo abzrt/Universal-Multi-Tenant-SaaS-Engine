@@ -854,8 +854,8 @@ html.preload-dev-admin .m360-nav-pill {
 
 /* Selected (.active) Menu Pill Changes Palette Color Per Chosen Menu (Corporate Navy) */
 /* 1. Dashboard Loket & 7. Cek Kurs -> Deep Corporate Navy */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(1),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(7) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabOverview"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabCurrencyExchange"] {
   background: var(--ad-navy) !important;
   color: #ffffff !important;
   border-color: var(--ad-navy) !important;
@@ -863,8 +863,8 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 /* 2. Armada Kapal & 5. Gate Scanner -> Corporate Crimson */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(2),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(5) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabFleet"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabScanner"] {
   background: var(--ad-crimson) !important;
   color: #ffffff !important;
   border-color: var(--ad-crimson) !important;
@@ -872,8 +872,8 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 /* 3. Daftar Rute & 6. Tagihan/Manifest -> Soft Ice-Blue + Deep Navy Ink */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(3),
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(6) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabSchedules"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabManifest"] {
   background: var(--ad-ice-deep) !important;
   color: var(--ad-navy) !important;
   font-weight: 600 !important;
@@ -882,7 +882,7 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 /* 4. Entri Penumpang -> Signature Dual Navy-to-Crimson Split */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(4) {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"] {
   background: linear-gradient(115deg, #0f294a 0%, #183b68 62%, #dc2626 100%) !important;
   color: #ffffff !important;
   border-color: var(--ad-navy) !important;
