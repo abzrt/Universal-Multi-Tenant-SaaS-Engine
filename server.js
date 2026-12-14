@@ -23,6 +23,14 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Block server-side source/config files from being served publicly
+app.use((req, res, next) => {
+  if (/^\/(server\.js|package(-lock)?\.json|vercel\.json|\.git|\.jury|node_modules)(\/|$)/i.test(req.path)) {
+    return res.status(404).sendFile(path.join(__dirname, '404.html'));
+  }
+  next();
+});
+
 // Serve static frontend files
 app.use(express.static(path.join(__dirname)));
 

@@ -1,0 +1,8 @@
+{
+  "buildCommand": "mkdir -p public && cp -r *.html *.css *.js *.json *.txt *.xml assets themes public/ 2>/dev/null; rm -f public/server.js public/package.json public/package-lock.json public/vercel.json",
+  "functions": {
+    "server.js": {
+      "includeFiles": "404.html"
+    }
+  }
+}
