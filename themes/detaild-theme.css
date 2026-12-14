@@ -2362,6 +2362,63 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   border: 1px solid #ffffff !important;
 }
 
+/* H. Manifest Filter Bar (.manifest-filters-bar) — Uniform 36px True Pills & Non-Truncated */
+#viewCompanyDashboard .manifest-filters-bar {
+  align-items: center !important;
+  gap: 0.6rem !important;
+}
+
+#viewCompanyDashboard #manifestSearchInput,
+#viewCompanyDashboard #manifestFilterRoute,
+#viewCompanyDashboard #manifestFilterBoarding,
+#viewCompanyDashboard #btnAuditDuplicatePax {
+  border-radius: 999px !important;
+  height: 36px !important;
+  padding: 0 1rem !important;
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+
+#viewCompanyDashboard #manifestSearchInput {
+  background: #ffffff !important;
+  border: 1px solid rgba(12, 15, 20, 0.14) !important;
+  max-width: 300px !important;
+}
+
+#viewCompanyDashboard #manifestFilterRoute {
+  background: var(--dt-surface) !important;
+  border: 1px solid rgba(12, 15, 20, 0.12) !important;
+  color: var(--dt-ink) !important;
+  font-weight: 500 !important;
+  max-width: 305px !important;
+  padding-right: 1.85rem !important;
+}
+
+#viewCompanyDashboard #manifestFilterBoarding {
+  background: #eef5ff !important;
+  border: 1px solid #cfe2fd !important;
+  color: var(--dt-blue) !important;
+  font-weight: 500 !important;
+  max-width: 225px !important;
+  padding-right: 1.85rem !important;
+}
+
+#viewCompanyDashboard #btnAuditDuplicatePax {
+  background: var(--dt-charcoal) !important;
+  border: 1px solid var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
+}
+
+#viewCompanyDashboard #btnAuditDuplicatePax:hover {
+  background: var(--dt-blue) !important;
+  border-color: var(--dt-blue) !important;
+  transform: translateY(-1px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
