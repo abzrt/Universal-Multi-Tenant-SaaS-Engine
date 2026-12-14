@@ -939,7 +939,7 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 #viewCompanyDashboard .ticky-nav-list {
   justify-content: flex-end !important;
   align-items: center !important;
-  gap: 0.25rem !important;
+  gap: 0.15rem !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
@@ -950,7 +950,7 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 #viewCompanyDashboard .ticky-nav-left {
-  gap: 0.3rem !important;
+  gap: 0.32rem !important;
   white-space: nowrap !important;
 }
 
@@ -959,57 +959,64 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   height: 14px !important;
 }
 
+/* Idle Menu Items: Clean & Minimal (No Colored Pill Until Selected) */
 #viewCompanyDashboard .ticky-nav-item {
   border-radius: 999px !important;
-  padding: 0.36rem 0.62rem !important;
-  font-size: 0.71rem !important;
+  padding: 0.38rem 0.64rem !important;
+  font-size: 0.72rem !important;
   font-weight: 500 !important;
+  background: transparent !important;
+  color: var(--dt-muted) !important;
+  border: 1px solid transparent !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
   transition: all 0.2s ease !important;
 }
 
-/* Harmonious 3-Palette Idle Nav Pills (Ice Mint Modern) */
-#viewCompanyDashboard .ticky-nav-item:nth-child(3n+1) {
-  background: linear-gradient(122deg, #daf6f2 0%, #e9f4fd 100%) !important;
-  color: var(--dt-ink) !important;
-  border: 1px solid rgba(0, 112, 243, 0.15) !important;
-}
-
-#viewCompanyDashboard .ticky-nav-item:nth-child(3n+2) {
-  background: #eef5ff !important;
-  color: #005ad1 !important;
-  border: 1px solid #d5e6fe !important;
-}
-
-#viewCompanyDashboard .ticky-nav-item:nth-child(3n) {
-  background: #ffffff !important;
-  color: var(--dt-ink) !important;
-  border: 1px solid rgba(18, 21, 26, 0.14) !important;
-}
-
 #viewCompanyDashboard .ticky-nav-item:hover {
-  transform: translateY(-1px);
-  border-color: var(--dt-blue) !important;
+  background: var(--dt-surface) !important;
+  color: var(--dt-ink) !important;
 }
 
-/* Signature Active Nav Pills Alternating Charcoal & Vivid Cobalt */
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(odd) {
+/* Selected (.active) Menu Pill Changes Palette Color Per Chosen Menu (Ice Mint Modern) */
+/* 1. Dashboard Loket & 7. Cek Kurs -> Charcoal Black */
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(1),
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(7) {
   background: var(--dt-charcoal) !important;
   color: #ffffff !important;
   border-color: var(--dt-charcoal) !important;
   box-shadow: 0 6px 16px -6px rgba(12, 15, 20, 0.35) !important;
 }
 
-#viewCompanyDashboard .ticky-nav-item.active:nth-child(even) {
+/* 2. Armada Kapal & 6. Tagihan/Manifest -> Vivid Cobalt Blue */
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(2),
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(6) {
   background: var(--dt-blue) !important;
   color: #ffffff !important;
   border-color: var(--dt-blue) !important;
   box-shadow: 0 6px 16px -6px rgba(0, 112, 243, 0.45) !important;
 }
 
+/* 3. Daftar Rute & 5. Gate Scanner -> Signature Ice-Mint */
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(3),
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(5) {
+  background: linear-gradient(122deg, #b8efe8 0%, #d4ecfa 100%) !important;
+  color: var(--dt-ink) !important;
+  font-weight: 600 !important;
+  border-color: rgba(0, 112, 243, 0.24) !important;
+  box-shadow: 0 6px 16px -6px rgba(0, 112, 243, 0.22) !important;
+}
+
+/* 4. Entri Penumpang -> Signature Cobalt-to-Obsidian Split Gradient */
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(4) {
+  background: linear-gradient(112deg, #0066ff 0%, #0a42a8 52%, #12151a 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(0, 102, 255, 0.4) !important;
+  box-shadow: 0 6px 16px -6px rgba(0, 70, 200, 0.45) !important;
+}
+
 #viewCompanyDashboard .ticky-nav-item.active svg {
-  stroke: #ffffff !important;
+  stroke: currentColor !important;
 }
 
 @media (max-width: 1024px) {

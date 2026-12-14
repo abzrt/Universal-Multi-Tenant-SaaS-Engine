@@ -23,7 +23,7 @@
   <link rel="preload" href="/assets/fonts/poppins-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="style.css?v=3.5">
-  <link id="tickyThemeStylesheet" rel="stylesheet" href="themes/detaild-theme.css?v=1.6">
+  <link id="tickyThemeStylesheet" rel="stylesheet" href="themes/detaild-theme.css?v=1.7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
         var savedTheme = localStorage.getItem('ticky_ui_theme');
         if (savedTheme === 'ading') {
           var linkEl = document.getElementById('tickyThemeStylesheet');
-          if (linkEl) linkEl.href = 'themes/ading-theme.css?v=1.6';
+          if (linkEl) linkEl.href = 'themes/ading-theme.css?v=1.7';
         }
         var rawTenant = localStorage.getItem('tech_current_tenant_v6') || localStorage.getItem('tech_current_tenant_v5');
         var devAdmin = sessionStorage.getItem('tech_dev_admin_session_v1') === 'ACTIVE';
@@ -6260,8 +6260,8 @@
   <script>
     (function() {
       var THEMES = [
-        { id: 'detaild', label: 'Ice Mint Modern', href: 'themes/detaild-theme.css?v=1.6' },
-        { id: 'ading', label: 'Corporate Navy', href: 'themes/ading-theme.css?v=1.6' }
+        { id: 'detaild', label: 'Ice Mint Modern', href: 'themes/detaild-theme.css?v=1.7' },
+        { id: 'ading', label: 'Corporate Navy', href: 'themes/ading-theme.css?v=1.7' }
       ];
       function getSavedThemeId() {
         try {
