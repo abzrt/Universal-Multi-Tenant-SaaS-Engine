@@ -1460,27 +1460,51 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   display: inline-flex !important;
 }
 
+/* 1. Ice-Mint Pill (0 Penumpang Terpilih) */
 #viewCompanyDashboard #tixPaxCountBadge {
-  background: var(--dt-surface) !important;
+  background: linear-gradient(122deg, #c9f3ee 0%, #ddf0fc 100%) !important;
   color: var(--dt-ink) !important;
-  border: 1px solid rgba(12, 15, 20, 0.1) !important;
+  border: 1px solid rgba(0, 112, 243, 0.18) !important;
   font-weight: 600 !important;
 }
 
-#viewCompanyDashboard #btnTixScanPassportMobile,
-#viewCompanyDashboard #btnTixAddPassengerRow,
-#viewCompanyDashboard #btnTixSaveDraftSeats,
-#viewCompanyDashboard #btnTixRestoreDraftSeats {
+/* 2. Charcoal Black Pill (Scan Paspor via HP) */
+#viewCompanyDashboard #btnTixScanPassportMobile {
   background: var(--dt-charcoal) !important;
   color: #ffffff !important;
   border: 1px solid var(--dt-charcoal) !important;
 }
 
-#viewCompanyDashboard #btnTixScanPassportMobile:hover,
-#viewCompanyDashboard #btnTixAddPassengerRow:hover,
+#viewCompanyDashboard #btnTixScanPassportMobile:hover {
+  background: #232833 !important;
+  border-color: #232833 !important;
+  transform: translateY(-1px);
+}
+
+/* 3. Vivid Cobalt Blue Pill (+ Tambah Penumpang) */
+#viewCompanyDashboard #btnTixAddPassengerRow {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard #btnTixAddPassengerRow:hover {
+  background: var(--dt-blue-hover) !important;
+  border-color: var(--dt-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* 4. Crisp White + Cobalt Accent Pill (Simpan Draft) */
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats {
+  background: #ffffff !important;
+  color: var(--dt-blue) !important;
+  border: 1px solid rgba(0, 112, 243, 0.32) !important;
+}
+
 #viewCompanyDashboard #btnTixSaveDraftSeats:hover,
 #viewCompanyDashboard #btnTixRestoreDraftSeats:hover {
-  background: var(--dt-blue) !important;
+  background: var(--dt-blue-tint) !important;
   border-color: var(--dt-blue) !important;
   transform: translateY(-1px);
 }

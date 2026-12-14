@@ -1279,27 +1279,40 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 #viewCompanyDashboard #tixPaxCountBadge {
-  background: #f9fafb !important;
+  background: var(--ad-ice) !important;
   color: var(--ad-navy) !important;
-  border: 1px solid var(--ad-border) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
   font-weight: 600 !important;
 }
 
-#viewCompanyDashboard #btnTixScanPassportMobile,
-#viewCompanyDashboard #btnTixAddPassengerRow,
-#viewCompanyDashboard #btnTixSaveDraftSeats,
-#viewCompanyDashboard #btnTixRestoreDraftSeats {
+#viewCompanyDashboard #btnTixScanPassportMobile {
   background: var(--ad-navy) !important;
   color: #ffffff !important;
   border: 1px solid var(--ad-navy) !important;
 }
 
+#viewCompanyDashboard #btnTixAddPassengerRow {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--ad-crimson) !important;
+}
+
+#viewCompanyDashboard #btnTixSaveDraftSeats,
+#viewCompanyDashboard #btnTixRestoreDraftSeats {
+  background: #ffffff !important;
+  color: var(--ad-navy) !important;
+  border: 1px solid var(--ad-border) !important;
+}
+
 #viewCompanyDashboard #btnTixScanPassportMobile:hover,
-#viewCompanyDashboard #btnTixAddPassengerRow:hover,
+#viewCompanyDashboard #btnTixAddPassengerRow:hover {
+  opacity: 0.92;
+}
+
 #viewCompanyDashboard #btnTixSaveDraftSeats:hover,
 #viewCompanyDashboard #btnTixRestoreDraftSeats:hover {
-  background: var(--ad-crimson) !important;
-  border-color: var(--ad-crimson) !important;
+  background: var(--ad-ice) !important;
+  border-color: var(--ad-ice-deep) !important;
 }
 
 #viewCompanyDashboard #btnTixClearSelectedSeats {
