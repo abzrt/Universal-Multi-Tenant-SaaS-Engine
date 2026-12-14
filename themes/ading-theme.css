@@ -1192,18 +1192,18 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 #tixTripFareLabel,
-#viewCompanyDashboard [style*="color: #ea580c"],
-#viewCompanyDashboard [style*="color: #0284c7"],
-#viewCompanyDashboard [style*="color:#0284c7"],
-#viewCompanyDashboard [style*="color: #0369a1"],
-#viewCompanyDashboard [style*="color: #7c3aed"],
-#viewCompanyDashboard [style*="color:#7c3aed"],
-#viewCompanyDashboard [style*="color: #6d28d9"],
-#viewCompanyDashboard [style*="color: #4f46e5"],
-#viewCompanyDashboard [style*="color: #6366f1"],
-#viewCompanyDashboard [style*="color: #8b5cf6"],
-#viewCompanyDashboard [style*="color: #0d9488"] {
+#viewCompanyDashboard :is([style*="color: #ea580c"], [style*="color: #0284c7"], [style*="color:#0284c7"], [style*="color: #0369a1"], [style*="color: #7c3aed"], [style*="color:#7c3aed"], [style*="color: #6d28d9"], [style*="color: #4f46e5"], [style*="color: #6366f1"], [style*="color: #8b5cf6"], [style*="color: #0d9488"]):not([style*="color: #fff"]):not([style*="color:#fff"]):not([style*="color: rgb(255"]) {
   color: var(--ad-navy) !important;
+}
+
+#viewCompanyDashboard #tixDepartureTimeCardsList .tag-badge[style*="background: #0284c7"],
+#viewCompanyDashboard #tixDepartureTimeCardsList .tag-badge[style*="2, 132, 199"] {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-navy) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-weight: 600 !important;
 }
 
 #viewCompanyDashboard [style*="background: #f5f3ff"],
