@@ -2091,6 +2091,79 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   flex-shrink: 0;
 }
 
+/* Per-Vessel Breakdown Cards — 3-Palette Combination (Ice Mint Modern) */
+#viewCompanyDashboard .vessel-stat-card {
+  border: 1.5px solid rgba(12, 15, 20, 0.09);
+  color: var(--dt-muted);
+}
+
+#viewCompanyDashboard .vessel-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(0, 112, 243, 0.22);
+}
+
+/* Column 1: Ice-Mint */
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-0 {
+  background: linear-gradient(125deg, #d6f5f0 0%, #e7f3fd 100%);
+  border-color: rgba(0, 112, 243, 0.16);
+}
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-0 .vsc-pill {
+  background: #ffffff;
+  color: var(--dt-ink);
+  border: 1px solid rgba(12, 15, 20, 0.12);
+}
+
+/* Column 2: Soft Ice-Blue */
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-1 {
+  background: #eef5ff;
+  border-color: #cfe2fd;
+}
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-1 .vsc-pill {
+  background: #ffffff;
+  color: var(--dt-blue);
+  border: 1px solid rgba(0, 112, 243, 0.28);
+}
+
+/* Column 3: Crisp White + Charcoal */
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-2 {
+  background: #f8fafc;
+  border-color: rgba(12, 15, 20, 0.12);
+}
+#viewCompanyDashboard .vessel-stat-card.vessel-pal-2 .vsc-pill {
+  background: var(--dt-charcoal);
+  color: #ffffff;
+  border: 1px solid var(--dt-charcoal);
+}
+
+/* Selected State (Centered Pill + Vivid Cobalt / Charcoal Accent) */
+#viewCompanyDashboard .vessel-stat-card.is-selected {
+  border-color: var(--dt-blue) !important;
+  box-shadow: 0 10px 26px -12px rgba(0, 112, 243, 0.35) !important;
+}
+#viewCompanyDashboard .vessel-stat-card.is-selected .vsc-pill {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-blue) !important;
+}
+
+#viewCompanyDashboard .vessel-stat-card .vsc-title,
+#viewCompanyDashboard .vessel-stat-card .vsc-num {
+  color: var(--dt-ink);
+}
+#viewCompanyDashboard .vessel-stat-card.is-selected .vsc-title {
+  color: var(--dt-blue);
+}
+#viewCompanyDashboard .vessel-stat-card .vsc-accent,
+#viewCompanyDashboard .vessel-stat-card .vsc-rev {
+  color: var(--dt-blue);
+}
+#viewCompanyDashboard .vessel-stat-card .vsc-foot {
+  border-top: 1px dashed rgba(12, 15, 20, 0.14);
+}
+#viewCompanyDashboard .vessel-stat-card .vsc-occ {
+  color: var(--dt-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

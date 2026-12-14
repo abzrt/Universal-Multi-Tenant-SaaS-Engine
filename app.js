@@ -11800,7 +11800,7 @@ ${area.innerHTML}
       if (fleet.length === 0) {
         breakdownWrap.innerHTML = `<div style="font-size: 0.78rem; color: #64748b; padding: 0.5rem;">Belum ada armada terdaftar. Tambahkan armada pada menu Armada Kapal Saya.</div>`;
       } else {
-        fleet.forEach(v => {
+        fleet.forEach((v, vIdx) => {
           const vScheds = schedules.filter(s => s.vesselId === v.id || s.vesselNameCustom === v.name);
           const vSchedIds = new Set(vScheds.map(s => s.id));
           const vBookings = bookings.filter(b => b.vesselId === v.id || vSchedIds.has(b.scheduleId) || b.vesselName === v.name);
@@ -11815,23 +11815,24 @@ ${area.innerHTML}
           const isSelected = activeVid === v.id;
 
           const card = document.createElement('div');
-          card.style.cssText = `background: ${isSelected ? '#f5f3ff' : '#f8fafc'}; border: 1.5px solid ${isSelected ? '#7c3aed' : '#e2e8f0'}; border-radius: 10px; padding: 0.7rem 0.85rem; cursor: pointer; transition: all 0.15s ease;`;
+          card.className = `vessel-stat-card vessel-pal-${vIdx % 3}${isSelected ? ' is-selected' : ''}`;
+          card.style.cssText = `border-radius: 14px; padding: 0.8rem 0.95rem; cursor: pointer; transition: all 0.18s ease;`;
           card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-              <strong style="font-size: 0.8rem; color: ${isSelected ? '#6d28d9' : '#0f172a'};">🚢 ${v.name}</strong>
-              <span style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 99px; background: ${isSelected ? '#7c3aed' : '#e0f2fe'}; color: ${isSelected ? '#ffffff' : '#0284c7'};">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;">
+              <strong class="vsc-title" style="font-size: 0.8rem;">🚢 ${v.name}</strong>
+              <span class="vsc-pill" style="font-size: 0.68rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; text-align: center; display: inline-flex; align-items: center; justify-content: center; line-height: 1.2;">
                 ${isSelected ? 'Sedang Ditampilkan' : 'Pilih Statistik'}
               </span>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.73rem; color: #475569;">
-              <div>Tiket Terbit: <strong style="color: #0f172a;">${vTickets}</strong></div>
-              <div>Naik Kapal: <strong style="color: #059669;">${vBoarded}</strong></div>
-              <div>Jadwal: <strong style="color: #0f172a;">${vScheds.length}</strong></div>
-              <div>Sisa Kursi: <strong style="color: #0284c7;">${sisaKursi}</strong></div>
+            <div class="vsc-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 0.73rem;">
+              <div>Tiket Terbit: <strong class="vsc-num">${vTickets}</strong></div>
+              <div>Naik Kapal: <strong class="vsc-accent">${vBoarded}</strong></div>
+              <div>Jadwal: <strong class="vsc-num">${vScheds.length}</strong></div>
+              <div>Sisa Kursi: <strong class="vsc-accent">${sisaKursi}</strong></div>
             </div>
-            <div style="margin-top: 0.4rem; padding-top: 0.35rem; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem;">
-              <span style="color: #64748b;">${isUnl ? 'Mode: <strong>Tanpa Dek (Bebas)</strong>' : `Okupansi: <strong>${occPct}%</strong>`}</span>
-              <strong style="color: #7c3aed;">${formatRupiah(vRev)}</strong>
+            <div class="vsc-foot" style="margin-top: 0.45rem; padding-top: 0.4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.73rem;">
+              <span class="vsc-occ">${isUnl ? 'Mode: <strong>Tanpa Dek (Bebas)</strong>' : `Okupansi: <strong>${occPct}%</strong>`}</span>
+              <strong class="vsc-rev">${formatRupiah(vRev)}</strong>
             </div>
           `;
           card.addEventListener('click', () => {
