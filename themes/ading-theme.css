@@ -814,7 +814,7 @@ html.preload-dev-admin .m360-nav-pill {
 #viewCompanyDashboard .ticky-nav-list {
   justify-content: flex-end !important;
   align-items: center !important;
-  gap: 0.15rem !important;
+  gap: 0.25rem !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
@@ -823,7 +823,7 @@ html.preload-dev-admin .m360-nav-pill {
 #viewCompanyDashboard .ticky-nav-list::-webkit-scrollbar { display: none; }
 
 #viewCompanyDashboard .ticky-nav-left {
-  gap: 0.32rem !important;
+  gap: 0.3rem !important;
   white-space: nowrap !important;
 }
 
@@ -833,29 +833,52 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 #viewCompanyDashboard .ticky-nav-item {
-  border-radius: 10px !important;
-  padding: 0.4rem 0.66rem !important;
-  font-size: 0.72rem !important;
+  border-radius: 999px !important;
+  padding: 0.36rem 0.64rem !important;
+  font-size: 0.71rem !important;
   font-weight: 500 !important;
-  color: var(--ad-muted) !important;
-  border: 1px solid transparent !important;
   white-space: nowrap !important;
   flex-shrink: 0 !important;
   transition: all 0.18s ease !important;
 }
 
-#viewCompanyDashboard .ticky-nav-item:hover {
-  background: #f9fafb !important;
+/* Harmonious 3-Palette Idle Nav Pills (Corporate Navy) */
+#viewCompanyDashboard .ticky-nav-item:nth-child(3n+1) {
+  background: var(--ad-ice) !important;
   color: var(--ad-navy) !important;
-  border-color: var(--ad-border-soft) !important;
+  border: 1px solid var(--ad-ice-deep) !important;
 }
 
-/* Signature Ading Deep Navy Active Nav Item */
-#viewCompanyDashboard .ticky-nav-item.active {
+#viewCompanyDashboard .ticky-nav-item:nth-child(3n+2) {
+  background: #ffffff !important;
+  color: var(--ad-body) !important;
+  border: 1px solid var(--ad-border) !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item:nth-child(3n) {
+  background: var(--ad-crimson-soft) !important;
+  color: #991b1b !important;
+  border: 1px solid #fecaca !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--ad-navy) !important;
+}
+
+/* Signature Active Nav Pills Alternating Deep Navy & Corporate Crimson */
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(odd) {
   background: var(--ad-navy) !important;
   color: #ffffff !important;
   border-color: var(--ad-navy) !important;
-  box-shadow: var(--ad-shadow-sm) !important;
+  box-shadow: 0 6px 14px -6px rgba(15, 41, 74, 0.38) !important;
+}
+
+#viewCompanyDashboard .ticky-nav-item.active:nth-child(even) {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+  border-color: var(--ad-crimson) !important;
+  box-shadow: 0 6px 14px -6px rgba(220, 38, 38, 0.38) !important;
 }
 
 #viewCompanyDashboard .ticky-nav-item.active svg {
