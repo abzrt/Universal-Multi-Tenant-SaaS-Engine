@@ -5389,7 +5389,7 @@ Terima kasih telah berlayar bersama armada resmi kami!`;
       fleet.forEach(v => {
         const isUnl = (typeof Store !== 'undefined' && Store.isVesselUnlimited) ? Store.isVesselUnlimited(v) : Boolean((v && Array.isArray(v.decks) && v.decks.length === 0) || (v && v.isNoDeck) || (v && (v.capacity === 0 || v.capacity === '0')));
         const capHtml = isUnl
-          ? '<span style="color: #0284c7; font-weight: 700; background: #f0f9ff; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #bae6fd; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 4px;">✨ Unlimited Seat (Tanpa Dek)</span>'
+          ? 'Unlimited Seat (Tanpa Dek)'
           : `${v.capacity} Penumpang`;
         const crewArr = Array.isArray(v.crewList) ? v.crewList.filter(c => c && c.name && c.name.trim()) : [];
         const tr = document.createElement('tr');
