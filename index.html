@@ -6296,6 +6296,26 @@
         applyTickyTheme(next.id);
       };
       applyTickyTheme(getSavedThemeId());
+
+      var navLinks = document.querySelectorAll('.m360-nav-pill a');
+      function setActiveNav(targetHref) {
+        for (var k = 0; k < navLinks.length; k++) {
+          navLinks[k].classList.toggle('active', navLinks[k].getAttribute('href') === targetHref);
+        }
+      }
+      for (var n = 0; n < navLinks.length; n++) {
+        navLinks[n].addEventListener('click', function() {
+          setActiveNav(this.getAttribute('href'));
+        });
+      }
+      window.addEventListener('scroll', function() {
+        var y = window.scrollY + 180;
+        var forecast = document.getElementById('m360Forecast');
+        var routes = document.getElementById('m360Routes');
+        if (forecast && y >= forecast.offsetTop) setActiveNav('#m360Forecast');
+        else if (routes && y >= routes.offsetTop) setActiveNav('#m360Routes');
+        else setActiveNav('#m360Hero');
+      }, { passive: true });
     })();
   </script>
 </body>
