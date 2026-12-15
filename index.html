@@ -6298,15 +6298,27 @@
       };
       applyTickyTheme(getSavedThemeId());
 
+      if (window.location.hash && /^#m360(Hero|Routes|Forecast)$/.test(window.location.hash)) {
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      }
+
       var navLinks = document.querySelectorAll('.m360-nav-pill a');
       function setActiveNav(targetHref) {
         for (var k = 0; k < navLinks.length; k++) {
           navLinks[k].classList.toggle('active', navLinks[k].getAttribute('href') === targetHref);
         }
       }
-      for (var n = 0; n < navLinks.length; n++) {
-        navLinks[n].addEventListener('click', function() {
-          setActiveNav(this.getAttribute('href'));
+      var sectionAnchors = document.querySelectorAll('a[href="#m360Hero"], a[href="#m360Routes"], a[href="#m360Forecast"]');
+      for (var n = 0; n < sectionAnchors.length; n++) {
+        sectionAnchors[n].addEventListener('click', function(e) {
+          var href = this.getAttribute('href');
+          var targetEl = href ? document.querySelector(href) : null;
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveNav(href);
+            try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (err) {}
+          }
         });
       }
       window.addEventListener('scroll', function() {
