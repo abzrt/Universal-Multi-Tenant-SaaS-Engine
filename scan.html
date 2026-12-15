@@ -188,13 +188,34 @@
     .camera-container {
       position: relative;
       width: 100%;
-      height: 52vh;
-      min-height: 320px;
+      height: 360px;
       background: #000;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+    #scanStatusIndicator {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 1024px) {
+      #scannerView {
+        max-width: 820px;
+        width: 100%;
+        margin: 1.5rem auto;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.72);
+        flex: 0 1 auto;
+      }
+      .camera-container {
+        height: 420px;
+      }
     }
     video#videoFeed {
       width: 100%;

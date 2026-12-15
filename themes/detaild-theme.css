@@ -2456,6 +2456,91 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   font-weight: 600 !important;
 }
 
+/* ============================================================================
+   7. JURY QA POLISH (OPAQUE NAV, MOBILE HEADER, CONTRAST, FOCUS, VIEW TRANSITION)
+   ============================================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+}
+
+/* Opaque Sticky Navbar (Stops Scroll Bleed Behind Logo) */
+.global-navbar .site-container {
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Compact Single-Row Sticky Header on Mobile + Drop Heavy Blur for 60fps Scroll */
+@media (max-width: 640px) {
+  .global-navbar {
+    padding: 0.45rem 0.65rem !important;
+  }
+  .global-navbar .site-container {
+    padding: 0.38rem 0.65rem !important;
+    gap: 0.45rem !important;
+    flex-wrap: nowrap !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .global-navbar .brand-sub {
+    display: none !important;
+  }
+  .global-navbar .brand-logo-wrap {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .global-navbar .brand-name {
+    font-size: 0.92rem !important;
+  }
+  .btn-login-tenant {
+    padding: 0.42rem 0.8rem !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* WCAG AA Contrast Fix for BMKG Forecast Sync Badge (>= 6.4:1 on #eff6ff) */
+.bmkg-forecast-panel .tag-badge,
+.align-center.flex-between > .tag-badge {
+  color: #035995 !important;
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+/* High-Visibility Focus Ring on Dark Pills & Guaranteed Focus Visibility */
+.m360-nav-pill a:focus-visible,
+.btn-login-tenant:focus-visible,
+.m360-eco-link:focus-visible {
+  outline: 2px solid #0070f3 !important;
+  outline-offset: 3px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Full Pill-Fill + Arrow Nudge Hover on Ecosystem Card CTAs */
+.m360-eco-link span {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.m360-ecosystem-grid .m360-eco-card:nth-child(1) .m360-eco-link:hover {
+  background: var(--dt-blue) !important;
+  color: #ffffff !important;
+}
+.m360-ecosystem-grid .m360-eco-card:nth-child(2) .m360-eco-link:hover {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+}
+.m360-ecosystem-grid .m360-eco-card:nth-child(3) .m360-eco-link:hover {
+  background: var(--dt-charcoal) !important;
+  color: #ffffff !important;
+  border-color: var(--dt-charcoal) !important;
+}
+.m360-eco-link:hover span {
+  transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

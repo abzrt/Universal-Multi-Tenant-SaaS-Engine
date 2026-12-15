@@ -1965,6 +1965,63 @@ html.preload-dev-admin .m360-nav-pill {
   font-weight: 600 !important;
 }
 
+/* ============================================================================
+   7. JURY QA POLISH (OPAQUE NAV, MOBILE HEADER, CONTRAST, FOCUS, VIEW TRANSITION)
+   ============================================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+}
+
+.global-navbar {
+  background: rgba(249, 250, 251, 0.98) !important;
+}
+
+@media (max-width: 640px) {
+  .global-navbar {
+    padding: 0.45rem 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .global-navbar .site-container {
+    padding: 0 0.85rem !important;
+    flex-wrap: nowrap !important;
+  }
+  .global-navbar .brand-sub { display: none !important; }
+  .btn-login-tenant {
+    padding: 0.42rem 0.8rem !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+.bmkg-forecast-panel .tag-badge,
+.align-center.flex-between > .tag-badge {
+  color: #0f294a !important;
+  background: #eaf3fd !important;
+  border-color: #bfd7f6 !important;
+}
+
+.m360-nav-pill a:focus-visible,
+.btn-login-tenant:focus-visible,
+.m360-eco-link:focus-visible {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 3px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.m360-eco-link span {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.m360-eco-link:hover span {
+  transform: translateX(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

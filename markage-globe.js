@@ -35,8 +35,10 @@
 
   let rotY = -1.9;
   const tiltX = 0.24;
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || window.innerWidth <= 768;
   let isVisible = true;
+  let isScrolling = false;
+  let scrollTimer = null;
   let rafId = null;
   let lastDraw = 0;
 
@@ -125,10 +127,25 @@
       ctx.fill();
     });
 
-    if (!prefersReduced && isVisible) {
+    if (!prefersReduced && isVisible && !isScrolling) {
       rotY += 0.009;
       rafId = requestAnimationFrame(render);
     }
+  }
+
+  // Pause globe animation during active scroll for smooth 60fps
+  if (!prefersReduced) {
+    window.addEventListener('scroll', () => {
+      isScrolling = true;
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        isScrolling = false;
+        if (isVisible && !rafId) {
+          lastDraw = 0;
+          rafId = requestAnimationFrame(render);
+        }
+      }, 160);
+    }, { passive: true });
   }
 
   // Pause globe animation completely when scrolled out of view
