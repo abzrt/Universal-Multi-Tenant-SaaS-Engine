@@ -1359,7 +1359,7 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 #tixTripFareLabel,
-#viewCompanyDashboard :is([style*="color: #ea580c"], [style*="color: #0284c7"], [style*="color:#0284c7"], [style*="color: #0369a1"], [style*="color: #7c3aed"], [style*="color:#7c3aed"], [style*="color: #6d28d9"], [style*="color: #4f46e5"], [style*="color: #6366f1"], [style*="color: #8b5cf6"], [style*="color: #0d9488"]):not([style*="color: #fff"]):not([style*="color:#fff"]):not([style*="color: rgb(255"]) {
+#viewCompanyDashboard :is([style*="color: #ea580c"], [style*="color: #0284c7"], [style*="color:#0284c7"], [style*="color: #0369a1"], [style*="color: #7c3aed"], [style*="color:#7c3aed"], [style*="color: #6d28d9"], [style*="color: #4f46e5"], [style*="color: #6366f1"], [style*="color: #8b5cf6"], [style*="color: #0d9488"]):not(button):not([style*="color: #fff"]):not([style*="color:#fff"]):not([style*="color: rgb(255"]) {
   color: var(--dt-blue) !important;
 }
 
