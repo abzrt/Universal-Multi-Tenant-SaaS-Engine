@@ -853,8 +853,9 @@ html.preload-dev-admin .m360-nav-pill {
 }
 
 /* Selected (.active) Menu Pill Changes Palette Color Per Chosen Menu (Corporate Navy) */
-/* 1. Dashboard Loket & 7. Cek Kurs -> Deep Corporate Navy */
+/* 1. Dashboard Loket, 4. Entri Penumpang, & 7. Cek Kurs -> Solid Deep Corporate Navy */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabOverview"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"],
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabCurrencyExchange"] {
   background: var(--ad-navy) !important;
   color: #ffffff !important;
@@ -862,7 +863,7 @@ html.preload-dev-admin .m360-nav-pill {
   box-shadow: 0 6px 14px -6px rgba(15, 41, 74, 0.38) !important;
 }
 
-/* 2. Armada Kapal & 5. Gate Scanner -> Corporate Crimson */
+/* 2. Armada Kapal & 5. Gate Scanner -> Solid Corporate Crimson */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabFleet"],
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabScanner"] {
   background: var(--ad-crimson) !important;
@@ -871,7 +872,7 @@ html.preload-dev-admin .m360-nav-pill {
   box-shadow: 0 6px 14px -6px rgba(220, 38, 38, 0.38) !important;
 }
 
-/* 3. Daftar Rute & 6. Tagihan/Manifest -> Soft Ice-Blue + Deep Navy Ink */
+/* 3. Daftar Rute & 6. Tagihan/Manifest -> Solid Soft Ice-Blue + Deep Navy Ink */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabSchedules"],
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabManifest"] {
   background: var(--ad-ice-deep) !important;
@@ -879,14 +880,6 @@ html.preload-dev-admin .m360-nav-pill {
   font-weight: 600 !important;
   border-color: #bfd7f6 !important;
   box-shadow: 0 6px 14px -6px rgba(15, 41, 74, 0.16) !important;
-}
-
-/* 4. Entri Penumpang -> Signature Dual Navy-to-Crimson Split */
-#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"] {
-  background: linear-gradient(115deg, #0f294a 0%, #183b68 62%, #dc2626 100%) !important;
-  color: #ffffff !important;
-  border-color: var(--ad-navy) !important;
-  box-shadow: 0 6px 14px -6px rgba(15, 41, 74, 0.38) !important;
 }
 
 #viewCompanyDashboard .ticky-nav-item.active svg {

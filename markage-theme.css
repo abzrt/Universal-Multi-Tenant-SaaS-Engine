@@ -979,8 +979,9 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
 }
 
 /* Selected (.active) Menu Pill Changes Palette Color Per Chosen Menu (Ice Mint Modern) */
-/* 1. Dashboard Loket & 7. Cek Kurs -> Charcoal Black */
+/* 1. Dashboard Loket, 4. Entri Penumpang, & 7. Cek Kurs -> Solid Charcoal Black */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabOverview"],
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"],
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabCurrencyExchange"] {
   background: var(--dt-charcoal) !important;
   color: #ffffff !important;
@@ -988,31 +989,23 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   box-shadow: 0 6px 16px -6px rgba(12, 15, 20, 0.35) !important;
 }
 
-/* 2. Armada Kapal & 6. Tagihan/Manifest -> Vivid Cobalt Blue */
+/* 2. Armada Kapal & 5. Gate Scanner -> Solid Vivid Cobalt Blue */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabFleet"],
-#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabManifest"] {
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabScanner"] {
   background: var(--dt-blue) !important;
   color: #ffffff !important;
   border-color: var(--dt-blue) !important;
   box-shadow: 0 6px 16px -6px rgba(0, 112, 243, 0.45) !important;
 }
 
-/* 3. Daftar Rute & 5. Gate Scanner -> Signature Ice-Mint */
+/* 3. Daftar Rute & 6. Tagihan/Manifest -> Soft Ice-Mint */
 #viewCompanyDashboard .ticky-nav-item.active[data-tab="tabSchedules"],
-#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabScanner"] {
-  background: linear-gradient(122deg, #b8efe8 0%, #d4ecfa 100%) !important;
+#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabManifest"] {
+  background: #ccf3ee !important;
   color: var(--dt-ink) !important;
   font-weight: 600 !important;
   border-color: rgba(0, 112, 243, 0.24) !important;
   box-shadow: 0 6px 16px -6px rgba(0, 112, 243, 0.22) !important;
-}
-
-/* 4. Entri Penumpang -> Signature Cobalt-to-Obsidian Split Gradient */
-#viewCompanyDashboard .ticky-nav-item.active[data-tab="tabTicketing"] {
-  background: linear-gradient(112deg, #0066ff 0%, #0a42a8 52%, #12151a 100%) !important;
-  color: #ffffff !important;
-  border-color: rgba(0, 102, 255, 0.4) !important;
-  box-shadow: 0 6px 16px -6px rgba(0, 70, 200, 0.45) !important;
 }
 
 #viewCompanyDashboard .ticky-nav-item.active svg {
@@ -2290,9 +2283,10 @@ body:has(#viewCompanyDashboard.active) .m360-nav-pill {
   border-color: var(--dt-blue) !important;
 }
 #viewCompanyDashboard #overviewVesselFilterPills button.active:nth-child(3n) {
-  background: linear-gradient(112deg, #0066ff 0%, #0a42a8 52%, #12151a 100%) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--dt-blue) !important;
   border-color: var(--dt-blue) !important;
+  font-weight: 600 !important;
 }
 #viewCompanyDashboard #ticketingVesselFilterPills button.active:nth-child(3n) {
   background: linear-gradient(122deg, #b8efe8 0%, #d4ecfa 100%) !important;
