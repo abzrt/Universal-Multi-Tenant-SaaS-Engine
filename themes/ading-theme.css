@@ -1922,6 +1922,49 @@ html.preload-dev-admin .m360-nav-pill {
   transform: translateY(-1px);
 }
 
+/* I. Currency Board Search & Basis Toggle (#boardBaseButtonGroup) — Clean Pill Track */
+#viewCompanyDashboard #currencySearchInput {
+  border-radius: 999px !important;
+  height: 34px !important;
+  padding: 0 0.95rem !important;
+  border: 1px solid var(--ad-border) !important;
+}
+
+#viewCompanyDashboard #boardBaseButtonGroup {
+  border-radius: 999px !important;
+  padding: 3px !important;
+  background: #f9fafb !important;
+  border: 1px solid var(--ad-border) !important;
+  gap: 3px !important;
+  overflow: visible !important;
+}
+
+#viewCompanyDashboard #boardBaseButtonGroup .btn-board-base {
+  border-radius: 999px !important;
+  padding: 0.34rem 0.85rem !important;
+  background: transparent !important;
+  color: var(--ad-muted) !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+}
+
+#viewCompanyDashboard #boardBaseButtonGroup .btn-board-base.active[data-base="MYR"] {
+  background: var(--ad-navy) !important;
+  color: #ffffff !important;
+}
+
+#viewCompanyDashboard #boardBaseButtonGroup .btn-board-base.active[data-base="IDR"] {
+  background: var(--ad-crimson) !important;
+  color: #ffffff !important;
+}
+
+#viewCompanyDashboard #boardBaseButtonGroup .btn-board-base.active[data-base="USD"] {
+  background: var(--ad-ice-deep) !important;
+  color: var(--ad-navy) !important;
+  font-weight: 600 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
